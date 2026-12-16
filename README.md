@@ -14,6 +14,8 @@
 
 Click an **ID** to read the query. **Run** points to the driver, test, generator or invocation instructions. Additional links open SQL peers, device plans and encoders. A suite can contain a whole analysis, a smaller fixture or an individual benchmark control; counts are not a count of distinct mathematical functions.
 
+For cross-engine timing, answer checks and the SRDatalog paper, see [Evaluation](https://github.com/lian-project/evaluation).
+
 ## Search
 
 Python 3.10+; no packages or GPU needed. An exact ID opens one record. Start with `out_` to search CodeQL exports and jump to their rules. Other text searches names, paths, inputs and outputs.
@@ -30,7 +32,7 @@ IDs have the form `suite/query`. For example, `codeql/stage1` is one program: Go
 
 ## Ownership and updates
 
-This repository owns the recovered CodeQL programs and portable benchmark queries. The catalog links to pinned [MiniLinq](https://github.com/lian-project/mini-linq) and [SRDatalog](https://github.com/lian-project/srdatalog) sources where a workload still lives with an engine. It does not duplicate those workspaces or ship datasets, timing results or the evaluation harness. See the [input generator](https://github.com/lian-project/mini-linq/blob/504605d244500a6cba2fa60cc9c410bceb9eed6d/benchmarks/workloads/src/generate.rs) and [benchmark guide](https://github.com/lian-project/mini-linq/blob/504605d244500a6cba2fa60cc9c410bceb9eed6d/doc/BENCHMARKS.md).
+This repository owns the recovered CodeQL programs and portable benchmark queries. The catalog links to pinned [MiniLinq](https://github.com/lian-project/mini-linq) and [SRDatalog](https://github.com/lian-project/srdatalog) sources where a workload still lives with an engine. It does not duplicate those workspaces or ship datasets, timing results or the evaluation harness. See the [input generator](https://github.com/lian-project/mini-linq/blob/dca33858af7714fb18bd94e07051361a1a2ee2a7/benchmarks/workloads/src/generate.rs) and [benchmark guide](https://github.com/lian-project/mini-linq/blob/dca33858af7714fb18bd94e07051361a1a2ee2a7/doc/BENCHMARKS.md).
 
 Edit `catalog/<suite>.tsv`, not generated tables. Use one tab-separated row per selectable query or program: ID, title, source, inputs, outputs, runner. References begin with `here:`, `ml:`, `sr:` or `duck:` and may end with `#L<n>`. Register new suites in [queries.py](queries.py). Keep a query ID stable across machines, datasets and plan variants. When changing source pins, update the CI checkouts too.
 

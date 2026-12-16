@@ -12,13 +12,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: lian-project/mini-linq
-          ref: 504605d244500a6cba2fa60cc9c410bceb9eed6d
+          ref: dca33858af7714fb18bd94e07051361a1a2ee2a7
           path: target/mini-linq
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: lian-project/srdatalog
-          ref: 20c46ce921baadcabe53d67da15406a9700691b9
+          ref: 1429a0acb479aea5487ca88490bb803d22009f1a
           path: target/srdatalog
           persist-credentials: false
       - run: python3 queries.py --check --mini-linq target/mini-linq --srdatalog target/srdatalog
