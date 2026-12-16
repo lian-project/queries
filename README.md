@@ -1,8 +1,8 @@
 <p align="center"><img src="https://raw.githubusercontent.com/lian-project/.github/main/profile/lian.svg" width="76" alt="Lian Project"></p>
-<h1 align="center">Workloads</h1>
+<h1 align="center">Queries</h1>
 <p align="center">Find a query, read its rules, and see what counts as an answer.</p>
 
-**[Browse every suite →](catalog/README.md)** · [CodeQL](codeql/README.md) · [Graph programs](graph/README.md) · [SQL](sql/README.md) · [Analysis fragments](fragments/README.md)
+**[Browse the Query Catalog →](catalog/README.md)** · [CodeQL](codeql/README.md) · [Graph programs](graph/README.md) · [SQL](sql/README.md) · [Analysis fragments](fragments/README.md)
 
 | Start with a question | Open |
 | --- | --- |

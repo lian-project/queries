@@ -1,6 +1,6 @@
 # CodeQL predicate programs
 
-[Query inventory](../catalog/README.md) · [SSA predicates](ssa/README.md) · [Stage 1 predicates](stage1/README.md) · [Control flow](../catalog/control-flow.md) · [Rank controls](../catalog/rank.md)
+[Query Catalog](../catalog/README.md) · [SSA predicates](ssa/README.md) · [Stage 1 predicates](stage1/README.md) · [Control flow](../catalog/control-flow.md) · [Rank controls](../catalog/rank.md)
 
 These are ports of selected **CodeQL 2.25.5 predicates**, not a QL interpreter or a complete CodeQL suite. Each Rust program is shared by its CPU and GPU drivers. The predicate indexes link each exported name to its first defining rule and column conversion.
 

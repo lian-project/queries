@@ -1,6 +1,6 @@
 # Isolated analysis fragments
 
-[All suites](README.md) · [Source inventory](fragments.tsv)
+[All suites](README.md) · [Catalog TSV](fragments.tsv)
 
 | ID and definition | Inputs | Results | Links |
 | --- | --- | --- | --- |

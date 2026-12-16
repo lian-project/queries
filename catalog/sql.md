@@ -1,6 +1,6 @@
 # Other full TPC-H queries · DuckDB controls
 
-[All suites](README.md) · [Source inventory](sql.tsv)
+[All suites](README.md) · [Catalog TSV](sql.tsv)
 
 | ID and definition | Inputs | Results | Links |
 | --- | --- | --- | --- |

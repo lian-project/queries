@@ -1,6 +1,6 @@
 # LDBC SNB · LSQB Q1–Q9
 
-[All suites](README.md) · [Source inventory](lsqb.tsv)
+[All suites](README.md) · [Catalog TSV](lsqb.tsv)
 
 | ID and definition | Inputs | Results | Links |
 | --- | --- | --- | --- |

@@ -1,6 +1,6 @@
 # ddisasm · disassembly
 
-[All suites](README.md) · [Source inventory](ddisasm.tsv)
+[All suites](README.md) · [Catalog TSV](ddisasm.tsv)
 
 | ID and definition | Inputs | Results | Links |
 | --- | --- | --- | --- |

@@ -1,6 +1,6 @@
 # Polonius · Rust borrow checking
 
-[All suites](README.md) · [Source inventory](polonius.tsv)
+[All suites](README.md) · [Catalog TSV](polonius.tsv)
 
 | ID and definition | Inputs | Results | Links |
 | --- | --- | --- | --- |

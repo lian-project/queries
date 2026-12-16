@@ -1,6 +1,6 @@
 # Dates, decimals and strings
 
-[All suites](README.md) · [Source inventory](typed.tsv)
+[All suites](README.md) · [Catalog TSV](typed.tsv)
 
 | ID and definition | Inputs | Results | Links |
 | --- | --- | --- | --- |

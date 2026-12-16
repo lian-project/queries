@@ -1,6 +1,6 @@
 # DOOP · single-rule SQL replays
 
-[All suites](README.md) · [Source inventory](scala-rule.tsv)
+[All suites](README.md) · [Catalog TSV](scala-rule.tsv)
 
 | ID and definition | Inputs | Results | Links |
 | --- | --- | --- | --- |

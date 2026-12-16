@@ -180,7 +180,7 @@ def pages(roots):
         yield predicates(port)
     data = inventory(roots)
     check_coverage(data, roots)
-    index = ['# Query inventory', '', '[Home](../README.md) · [Search and contribute](../README.md#search)', '',
+    index = ['# Query Catalog', '', '[Home](../README.md) · [Search and contribute](../README.md#search)', '',
              f'{len(data)} entries. IDs identify a query, exported program or benchmark case, not a dataset or timing.', '']
     for group, suites in GROUPS.items():
         index.extend([f'## {group}', '', '| Suite | Entries | IDs |', '| --- | ---: | --- |'])
@@ -190,7 +190,7 @@ def pages(roots):
                 raise ValueError(f'Empty suite: {suite}')
             ids = ', '.join('`' + r['id'].split('/')[1] + '`' for r in rows)
             index.append(f'| [{title}]({suite}.md) | {len(rows)} | {ids} |')
-            page = [f'# {title}', '', f'[All suites](README.md) · [Source inventory]({suite}.tsv)', '',
+            page = [f'# {title}', '', f'[All suites](README.md) · [Catalog TSV]({suite}.tsv)', '',
                     '| ID and definition | Inputs | Results | Links |', '| --- | --- | --- | --- |']
             for row in rows:
                 urls = row['links']
@@ -211,7 +211,7 @@ def main():
     parser.add_argument('--srdatalog', type=Path, help='check links against the pinned SRDatalog checkout')
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--write', action='store_true', help='regenerate GitHub pages')
-    mode.add_argument('--check', action='store_true', help='validate inventory and detect stale pages')
+    mode.add_argument('--check', action='store_true', help='validate the catalog and detect stale pages')
     args = parser.parse_args()
     roots = {'here': ROOT, 'ml': args.mini_linq, 'sr': args.srdatalog}
     roots = {k: v for k, v in roots.items() if v}

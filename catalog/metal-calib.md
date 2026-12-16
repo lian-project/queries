@@ -1,6 +1,6 @@
 # Metal calibration
 
-[All suites](README.md) · [Source inventory](metal-calib.tsv)
+[All suites](README.md) · [Catalog TSV](metal-calib.tsv)
 
 | ID and definition | Inputs | Results | Links |
 | --- | --- | --- | --- |

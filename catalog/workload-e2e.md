@@ -1,6 +1,6 @@
 # End-to-end cases
 
-[All suites](README.md) · [Source inventory](workload-e2e.tsv)
+[All suites](README.md) · [Catalog TSV](workload-e2e.tsv)
 
 | ID and definition | Inputs | Results | Links |
 | --- | --- | --- | --- |

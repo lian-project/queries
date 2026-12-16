@@ -1,6 +1,6 @@
 # CUDA and replay
 
-[All suites](README.md) · [Source inventory](gpu.tsv)
+[All suites](README.md) · [Catalog TSV](gpu.tsv)
 
 | ID and definition | Inputs | Results | Links |
 | --- | --- | --- | --- |

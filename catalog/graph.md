@@ -1,6 +1,6 @@
 # Closure, aliases and graph analytics
 
-[All suites](README.md) · [Source inventory](graph.tsv)
+[All suites](README.md) · [Catalog TSV](graph.tsv)
 
 | ID and definition | Inputs | Results | Links |
 | --- | --- | --- | --- |

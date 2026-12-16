@@ -1,6 +1,6 @@
 # CodeQL · blocks and dominance
 
-[All suites](README.md) · [Source inventory](control-flow.tsv)
+[All suites](README.md) · [Catalog TSV](control-flow.tsv)
 
 | ID and definition | Inputs | Results | Links |
 | --- | --- | --- | --- |

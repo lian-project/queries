@@ -1,6 +1,6 @@
 # CodeQL · reference ranking
 
-[All suites](README.md) · [Source inventory](rank.tsv)
+[All suites](README.md) · [Catalog TSV](rank.tsv)
 
 | ID and definition | Inputs | Results | Links |
 | --- | --- | --- | --- |

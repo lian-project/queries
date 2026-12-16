@@ -1,6 +1,6 @@
 # Retail fixtures
 
-[All suites](README.md) · [Source inventory](retail.tsv)
+[All suites](README.md) · [Catalog TSV](retail.tsv)
 
 | ID and definition | Inputs | Results | Links |
 | --- | --- | --- | --- |

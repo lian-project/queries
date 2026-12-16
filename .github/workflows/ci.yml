@@ -1,9 +1,9 @@
-name: Workloads
+name: Queries
 on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  inventory:
+  catalog:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

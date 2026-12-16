@@ -1,6 +1,6 @@
 # DOOP · Java points-to analysis
 
-[All suites](README.md) · [Source inventory](doop.tsv)
+[All suites](README.md) · [Catalog TSV](doop.tsv)
 
 | ID and definition | Inputs | Results | Links |
 | --- | --- | --- | --- |

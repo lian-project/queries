@@ -1,6 +1,6 @@
 # Cost stress cases
 
-[All suites](README.md) · [Source inventory](stress.tsv)
+[All suites](README.md) · [Catalog TSV](stress.tsv)
 
 | ID and definition | Inputs | Results | Links |
 | --- | --- | --- | --- |

@@ -1,6 +1,6 @@
 # Generated query families
 
-[All suites](README.md) · [Source inventory](fuzz.tsv)
+[All suites](README.md) · [Catalog TSV](fuzz.tsv)
 
 | ID and definition | Inputs | Results | Links |
 | --- | --- | --- | --- |

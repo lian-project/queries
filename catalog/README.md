@@ -1,4 +1,4 @@
-# Query inventory
+# Query Catalog
 
 [Home](../README.md) · [Search and contribute](../README.md#search)
 

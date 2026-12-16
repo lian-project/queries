@@ -1,6 +1,6 @@
 # Extended operators
 
-[All suites](README.md) · [Source inventory](extended.tsv)
+[All suites](README.md) · [Catalog TSV](extended.tsv)
 
 | ID and definition | Inputs | Results | Links |
 | --- | --- | --- | --- |

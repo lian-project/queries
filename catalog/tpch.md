@@ -1,6 +1,6 @@
 # TPC-H-derived workloads and full Q6 / Q19
 
-[All suites](README.md) · [Source inventory](tpch.tsv)
+[All suites](README.md) · [Catalog TSV](tpch.tsv)
 
 | ID and definition | Inputs | Results | Links |
 | --- | --- | --- | --- |

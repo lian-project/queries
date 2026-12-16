@@ -1,6 +1,6 @@
 # CodeQL · SSA and Stage 1
 
-[All suites](README.md) · [Source inventory](codeql.tsv)
+[All suites](README.md) · [Catalog TSV](codeql.tsv)
 
 | ID and definition | Inputs | Results | Links |
 | --- | --- | --- | --- |

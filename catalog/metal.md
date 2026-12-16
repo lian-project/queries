@@ -1,6 +1,6 @@
 # Metal queries and indexes
 
-[All suites](README.md) · [Source inventory](metal.tsv)
+[All suites](README.md) · [Catalog TSV](metal.tsv)
 
 | ID and definition | Inputs | Results | Links |
 | --- | --- | --- | --- |

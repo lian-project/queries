@@ -1,6 +1,6 @@
 # Input loading
 
-[All suites](README.md) · [Source inventory](load.tsv)
+[All suites](README.md) · [Catalog TSV](load.tsv)
 
 | ID and definition | Inputs | Results | Links |
 | --- | --- | --- | --- |

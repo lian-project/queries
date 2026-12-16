@@ -1,6 +1,6 @@
 # Classic joins
 
-[All suites](README.md) · [Source inventory](classic.tsv)
+[All suites](README.md) · [Catalog TSV](classic.tsv)
 
 | ID and definition | Inputs | Results | Links |
 | --- | --- | --- | --- |

@@ -1,6 +1,6 @@
 # Recursive correctness programs
 
-[All suites](README.md) · [Source inventory](oracle.tsv)
+[All suites](README.md) · [Catalog TSV](oracle.tsv)
 
 | ID and definition | Inputs | Results | Links |
 | --- | --- | --- | --- |

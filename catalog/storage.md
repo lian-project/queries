@@ -1,6 +1,6 @@
 # Storage and scans
 
-[All suites](README.md) · [Source inventory](storage.tsv)
+[All suites](README.md) · [Catalog TSV](storage.tsv)
 
 | ID and definition | Inputs | Results | Links |
 | --- | --- | --- | --- |
