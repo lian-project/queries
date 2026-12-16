@@ -1,0 +1,14 @@
+.decl r_pointsto(c0:number,c1:number)
+.decl r_addr(c0:number,c1:number)
+.decl r_assign(c0:number,c1:number)
+.decl r_loads(c0:number,c1:number)
+.decl r_store(c0:number,c1:number)
+.input r_addr(IO="file", filename="r_addr.facts", delimiter="\t")
+.input r_assign(IO="file", filename="r_assign.facts", delimiter="\t")
+.input r_loads(IO="file", filename="r_loads.facts", delimiter="\t")
+.input r_store(IO="file", filename="r_store.facts", delimiter="\t")
+r_pointsto(p,a) :- r_addr(p,a).
+r_pointsto(p,a) :- r_assign(p,q), r_pointsto(q,a).
+r_pointsto(p,a) :- r_loads(p,q), r_pointsto(q,r), r_pointsto(r,a).
+r_pointsto(r,a) :- r_store(p,q), r_pointsto(p,r), r_pointsto(q,a).
+.printsize r_pointsto

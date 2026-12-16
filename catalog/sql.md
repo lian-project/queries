@@ -1,0 +1,26 @@
+# Other full TPC-H queries · DuckDB controls
+
+[All suites](README.md) · [Source inventory](sql.tsv)
+
+| ID and definition | Inputs | Results | Links |
+| --- | --- | --- | --- |
+| [`sql/q01`](https://github.com/duckdb/duckdb/blob/v1.4.4/extension/tpch/dbgen/queries/q01.sql)<br>TPC-H Q1: Pricing summary (tpch_q01) | Line items | Quantity, prices, discounts and counts by return flag and line status | [Run](../sql/README.md) |
+| [`sql/q02`](https://github.com/duckdb/duckdb/blob/v1.4.4/extension/tpch/dbgen/queries/q02.sql)<br>TPC-H Q2: Minimum cost supplier (tpch_q02) | Part, partsupp, supplier, nation and region | Lowest-cost European suppliers for matching parts | [Run](../sql/README.md) |
+| [`sql/q03`](https://github.com/duckdb/duckdb/blob/v1.4.4/extension/tpch/dbgen/queries/q03.sql)<br>TPC-H Q3: Shipping priority (tpch_q03) | Customer, orders and line items | Top unshipped orders by revenue | [Run](../sql/README.md) |
+| [`sql/q04`](https://github.com/duckdb/duckdb/blob/v1.4.4/extension/tpch/dbgen/queries/q04.sql)<br>TPC-H Q4: Order priority checking (tpch_q04) | Orders and line items | Late receipt order counts by priority | [Run](../sql/README.md) |
+| [`sql/q05`](https://github.com/duckdb/duckdb/blob/v1.4.4/extension/tpch/dbgen/queries/q05.sql)<br>TPC-H Q5: Local supplier volume (tpch_q05) | Customer, orders, line items, supplier, nation and region | Local supplier revenue by nation | [Run](../sql/README.md) |
+| [`sql/q07`](https://github.com/duckdb/duckdb/blob/v1.4.4/extension/tpch/dbgen/queries/q07.sql)<br>TPC-H Q7: Volume shipping (tpch_q07) | Supplier, line items, orders, customer and nation | Bilateral trade revenue by nation pair and year | [Run](../sql/README.md) |
+| [`sql/q08`](https://github.com/duckdb/duckdb/blob/v1.4.4/extension/tpch/dbgen/queries/q08.sql)<br>TPC-H Q8: National market share (tpch_q08) | Part, line items, supplier, orders, customer, nation and region | Brazilian market share by year | [Run](../sql/README.md) |
+| [`sql/q09`](https://github.com/duckdb/duckdb/blob/v1.4.4/extension/tpch/dbgen/queries/q09.sql)<br>TPC-H Q9: Product type profit (tpch_q09) | Part, supplier, line items, partsupp, orders and nation | Profit by nation and year | [Run](../sql/README.md) |
+| [`sql/q10`](https://github.com/duckdb/duckdb/blob/v1.4.4/extension/tpch/dbgen/queries/q10.sql)<br>TPC-H Q10: Returned item reporting (tpch_q10) | Customer, orders, line items and nation | Top customers by returned-item revenue | [Run](../sql/README.md) |
+| [`sql/q11`](https://github.com/duckdb/duckdb/blob/v1.4.4/extension/tpch/dbgen/queries/q11.sql)<br>TPC-H Q11: Important stock identification (tpch_q11) | Partsupp, supplier and nation | Parts above the stock value threshold | [Run](../sql/README.md) |
+| [`sql/q12`](https://github.com/duckdb/duckdb/blob/v1.4.4/extension/tpch/dbgen/queries/q12.sql)<br>TPC-H Q12: Shipping modes and order priority (tpch_q12) | Orders and line items | High and low priority counts by shipping mode | [Run](../sql/README.md) |
+| [`sql/q13`](https://github.com/duckdb/duckdb/blob/v1.4.4/extension/tpch/dbgen/queries/q13.sql)<br>TPC-H Q13: Customer distribution (tpch_q13) | Customer and orders | Customer counts by number of qualifying orders | [Run](../sql/README.md) |
+| [`sql/q14`](https://github.com/duckdb/duckdb/blob/v1.4.4/extension/tpch/dbgen/queries/q14.sql)<br>TPC-H Q14: Promotion effect (tpch_q14) | Line items and parts | Promotional share of revenue | [Run](../sql/README.md) |
+| [`sql/q15`](https://github.com/duckdb/duckdb/blob/v1.4.4/extension/tpch/dbgen/queries/q15.sql)<br>TPC-H Q15: Top supplier (tpch_q15) | Line items and supplier | Suppliers tied for highest revenue | [Run](../sql/README.md) |
+| [`sql/q16`](https://github.com/duckdb/duckdb/blob/v1.4.4/extension/tpch/dbgen/queries/q16.sql)<br>TPC-H Q16: Parts and supplier relationship (tpch_q16) | Part, partsupp and supplier | Distinct supplier counts by brand, type and size | [Run](../sql/README.md) |
+| [`sql/q17`](https://github.com/duckdb/duckdb/blob/v1.4.4/extension/tpch/dbgen/queries/q17.sql)<br>TPC-H Q17: Small-quantity-order revenue (tpch_q17) | Line items and part | Average yearly revenue for small orders | [Run](../sql/README.md) |
+| [`sql/q18`](https://github.com/duckdb/duckdb/blob/v1.4.4/extension/tpch/dbgen/queries/q18.sql)<br>TPC-H Q18: Large volume customer (tpch_q18) | Customer, orders and line items | Large orders with customers and total quantities | [Run](../sql/README.md) |
+| [`sql/q20`](https://github.com/duckdb/duckdb/blob/v1.4.4/extension/tpch/dbgen/queries/q20.sql)<br>TPC-H Q20: Potential part promotion (tpch_q20) | Supplier, nation, partsupp, part and line items | Canadian suppliers with qualifying inventory | [Run](../sql/README.md) |
+| [`sql/q21`](https://github.com/duckdb/duckdb/blob/v1.4.4/extension/tpch/dbgen/queries/q21.sql)<br>TPC-H Q21: Suppliers who kept orders waiting (tpch_q21) | Supplier, line items, orders and nation | Counts of orders delayed by a single supplier | [Run](../sql/README.md) |
+| [`sql/q22`](https://github.com/duckdb/duckdb/blob/v1.4.4/extension/tpch/dbgen/queries/q22.sql)<br>TPC-H Q22: Global sales opportunity (tpch_q22) | Customer and orders | Customers without orders and balances by country code | [Run](../sql/README.md) |

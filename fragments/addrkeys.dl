@@ -1,0 +1,30 @@
+.decl pc(x:unsigned,y:unsigned)
+.decl usage(x:unsigned,y:unsigned)
+.decl keydu(x:unsigned,y:unsigned)
+.decl nodeaddr(x:unsigned,y:unsigned)
+.decl addrdu(x:unsigned,y:unsigned)
+.decl loadkey(x:unsigned,y:unsigned)
+.decl stackkey(x:unsigned,y:unsigned)
+.decl storekey(x:unsigned,y:unsigned)
+.decl state(x:unsigned,y:unsigned)
+.decl byaddr(x:unsigned,y:unsigned)
+.decl loadval(x:unsigned,y:unsigned)
+.decl storeval(x:unsigned,y:unsigned)
+.decl storereg(x:unsigned,y:unsigned)
+.input pc(filename="pc.csv", delimiter="\t")
+.input usage(filename="usage.csv", delimiter="\t")
+.input keydu(filename="keydu.csv", delimiter="\t")
+.input nodeaddr(filename="nodeaddr.csv", delimiter="\t")
+.input addrdu(filename="addrdu.csv", delimiter="\t")
+.input loadkey(filename="loadkey.csv", delimiter="\t")
+.input stackkey(filename="stackkey.csv", delimiter="\t")
+.input storekey(filename="storekey.csv", delimiter="\t")
+state(n,t) :- pc(n,t).
+state(n,t) :- usage(m,t), keydu(m,n).
+byaddr(a,t) :- state(n,t), nodeaddr(n,a).
+state(n,t) :- byaddr(a,t), addrdu(a,n).
+loadval(k,t) :- state(n,t), loadkey(n,k).
+storeval(k,t) :- loadval(l,t), stackkey(l,k).
+storereg(n,t) :- storeval(k,t), storekey(k,n).
+state(n,t) :- storereg(s,t), keydu(s,n).
+.output state

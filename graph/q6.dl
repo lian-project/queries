@@ -1,0 +1,7 @@
+.decl r_answer(c0:number,c1:number,c2:number,c3:number)
+.decl r_knows(c0:number,c1:number)
+.decl r_interest(c0:number,c1:number)
+.input r_knows(IO="file", filename="r_knows.facts", delimiter="\t")
+.input r_interest(IO="file", filename="r_interest.facts", delimiter="\t")
+r_answer(a,b,c,t) :- r_knows(a,b), r_knows(b,c), a != c, r_interest(c,t).
+.printsize r_answer

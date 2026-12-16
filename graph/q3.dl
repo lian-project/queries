@@ -1,0 +1,11 @@
+.decl r_resident(c0:number,c1:number)
+.decl r_location(c0:number,c1:number)
+.decl r_country(c0:number,c1:number)
+.decl r_answer(c0:number,c1:number,c2:number,c3:number)
+.decl r_knows(c0:number,c1:number)
+.input r_knows(IO="file", filename="r_knows.facts", delimiter="\t")
+.input r_location(IO="file", filename="r_location.facts", delimiter="\t")
+.input r_country(IO="file", filename="r_country.facts", delimiter="\t")
+r_resident(p,n) :- r_location(p,c), r_country(c,n).
+r_answer(a,b,c,n) :- r_knows(a,b), r_knows(b,c), r_knows(c,a), r_resident(a,n), r_resident(b,n), r_resident(c,n).
+.printsize r_answer

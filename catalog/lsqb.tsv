@@ -1,0 +1,10 @@
+id	title	source	inputs	outputs	runner
+lsqb/q1	Forum membership and reply tags	here:graph/q1.dl	location, country, member, container, reply, tag, kind	Member, forum, post, reply, tag, city, country and tag kind	here:graph/README.md
+lsqb/q2	Replies between acquaintances	here:graph/q2.dl	knows, commentauthor, postauthor, reply	Comment and post authors connected by knows, with reply and post IDs	here:graph/README.md
+lsqb/q3	Acquaintance cycles in one country	here:graph/q3.dl	knows, location, country	Directed cycles of three people with a common country	here:graph/README.md
+lsqb/q4	Message interactions	here:graph/q4.dl	tag, creator, reply, likes	Message and tag with its creator, replies and likes	here:graph/README.md
+lsqb/q5	Different reply tags	here:graph/q5.dl	tag, reply	Message and reply with distinct tag IDs	here:graph/README.md
+lsqb/q6	Two-hop interests	here:graph/q6.dl	knows, interest	Paths of length two with distinct endpoints and the last person’s interests	here:graph/README.md
+lsqb/q7	Optional replies and likes	here:graph/q7.dl	tag, creator, reply, likes	Four disjoint result sets for both, reply only, like only or neither	here:graph/README.md
+lsqb/q8	Reply missing the original tag	here:graph/q8.dl	tag, reply	Reply tag pairs where the original tag is absent from the reply	here:graph/README.md
+lsqb/q9	Interests beyond direct acquaintances	here:graph/q9.dl	knows, interest	Two-hop interests excluding direct knows edges	here:graph/README.md

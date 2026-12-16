@@ -1,0 +1,18 @@
+.decl pc(a:unsigned,r:unsigned,t:unsigned)
+.decl du(a:unsigned,r:unsigned,b:unsigned)
+.decl usage(b:unsigned,r:unsigned,t:unsigned)
+.decl load(a:unsigned,r:unsigned,k:unsigned)
+.decl store(a:unsigned,r:unsigned,k:unsigned)
+.decl stack(s:unsigned,sk:unsigned,l:unsigned,lk:unsigned)
+.decl def_used_for_address(a:unsigned,r:unsigned,t:unsigned)
+def_used_for_address(a,r,t) :- pc(a,r,t).
+def_used_for_address(a,r,t) :- du(a,r,b), usage(b,r,t).
+def_used_for_address(a,r,t) :- def_used_for_address(b,_,t), du(a,r,b).
+def_used_for_address(a,r,t) :- def_used_for_address(l,lr,t), load(l,lr,lk), stack(s,sk,l,lk), store(s,r,sk), du(a,r,s).
+.input pc(filename="pc.csv", delimiter="\t")
+.input du(filename="du.csv", delimiter="\t")
+.input usage(filename="usage.csv", delimiter="\t")
+.input load(filename="load.csv", delimiter="\t")
+.input store(filename="store.csv", delimiter="\t")
+.input stack(filename="stack.csv", delimiter="\t")
+.output def_used_for_address

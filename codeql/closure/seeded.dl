@@ -1,0 +1,24 @@
+// Strict dominance or postdominance, with all parents visible at every hop.
+// Source windows are [lo,hi). Seed distances 1..8, then advance by 8.
+.decl Parent(n:unsigned, d:unsigned)
+.input Parent
+.decl Window(lo:unsigned, hi:unsigned)
+.input Window
+.decl Two(n:unsigned, d:unsigned)
+.decl Four(n:unsigned, d:unsigned)
+.decl Eight(n:unsigned, d:unsigned)
+.decl UpToTwo(n:unsigned, d:unsigned)
+.decl UpToFour(n:unsigned, d:unsigned)
+.decl Strict(n:unsigned, d:unsigned)
+.output Strict
+
+Two(n,d) :- Parent(n,p), Parent(p,d).
+Four(n,d) :- Two(n,p), Two(p,d).
+Eight(n,d) :- Four(n,p), Four(p,d).
+UpToTwo(n,d) :- Parent(n,d).
+UpToTwo(n,d) :- Two(n,d).
+UpToFour(n,d) :- UpToTwo(n,d).
+UpToFour(n,d) :- Two(n,p), UpToTwo(p,d).
+Strict(n,d) :- UpToFour(n,d), Window(lo,hi), n >= lo, n < hi.
+Strict(n,d) :- Four(n,p), UpToFour(p,d), Window(lo,hi), n >= lo, n < hi.
+Strict(n,d) :- Strict(n,p), Eight(p,d).

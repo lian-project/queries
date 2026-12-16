@@ -1,0 +1,24 @@
+.decl r_p(c0:number,c1:number)
+.decl r_pin(c0:number,c1:number)
+.decl r_q(c0:number,c1:number,c2:number)
+.decl r_qin(c0:number,c1:number,c2:number)
+.decl r_existsrel(c0:number,c1:number,c2:number)
+.decl r_conjunction(c0:number,c1:number,c2:number)
+.decl r_subrole(c0:number,c1:number)
+.decl r_roles(c0:number,c1:number,c2:number)
+.input r_pin(IO="file", filename="r_pin.facts", delimiter="\t")
+.input r_qin(IO="file", filename="r_qin.facts", delimiter="\t")
+.input r_roles(IO="file", filename="r_roles.facts", delimiter="\t")
+.input r_conjunction(IO="file", filename="r_conjunction.facts", delimiter="\t")
+.input r_subrole(IO="file", filename="r_subrole.facts", delimiter="\t")
+.input r_existsrel(IO="file", filename="r_existsrel.facts", delimiter="\t")
+r_p(x,y) :- r_pin(x,y).
+r_q(x,r,z) :- r_qin(x,r,z).
+r_p(x,z) :- r_p(x,y), r_p(y,z).
+r_q(x,r,z) :- r_p(x,y), r_q(y,r,z).
+r_p(x,z) :- r_p(y,w), r_existsrel(w,r,z), r_q(x,r,y).
+r_p(x,z) :- r_conjunction(y,w,z), r_p(x,w), r_p(x,y).
+r_q(x,v,z) :- r_q(x,r,z), r_subrole(r,v).
+r_q(x,e,o) :- r_q(x,y,z), r_roles(y,u,e), r_q(z,u,o).
+.printsize r_p
+.printsize r_q

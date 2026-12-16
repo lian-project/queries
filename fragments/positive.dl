@@ -1,0 +1,53 @@
+.decl cfg_edge(p:number, q:number)
+.decl universal_region(o:number)
+.decl placeholder(o:number, l:number)
+.decl known_placeholder_subset_input(a:number, b:number)
+.decl child_path(c:number, a:number)
+.decl path_is_var(x:number, v:number)
+.decl path_moved_at_base(x:number, p:number)
+.decl path_assigned_at_base(x:number, p:number)
+.decl path_accessed_at_base(x:number, p:number)
+.decl ancestor_path(a:number, c:number)
+.decl path_moved_at(x:number, p:number)
+.decl path_assigned_at(x:number, p:number)
+.decl path_accessed_at(x:number, p:number)
+.decl path_begins_with_var(x:number, v:number)
+.decl cfg_node(p:number)
+.decl placeholder_origin(o:number)
+.decl known_contains(o:number, l:number)
+.decl known_placeholder_subset(a:number, b:number)
+.input cfg_edge(filename="cfg_edge.csv",delimiter=",")
+.input universal_region(filename="universal_region.csv",delimiter=",")
+.input placeholder(filename="placeholder.csv",delimiter=",")
+.input known_placeholder_subset_input(filename="known_placeholder_subset_input.csv",delimiter=",")
+.input child_path(filename="child_path.csv",delimiter=",")
+.input path_is_var(filename="path_is_var.csv",delimiter=",")
+.input path_moved_at_base(filename="path_moved_at_base.csv",delimiter=",")
+.input path_assigned_at_base(filename="path_assigned_at_base.csv",delimiter=",")
+.input path_accessed_at_base(filename="path_accessed_at_base.csv",delimiter=",")
+ancestor_path(a,c) :- child_path(c,a).
+ancestor_path(g,c) :- ancestor_path(a,c), child_path(a,g).
+path_moved_at(x,p) :- path_moved_at_base(x,p).
+path_assigned_at(x,p) :- path_assigned_at_base(x,p).
+path_accessed_at(x,p) :- path_accessed_at_base(x,p).
+path_begins_with_var(x,v) :- path_is_var(x,v).
+path_moved_at(c,p) :- path_moved_at(a,p), ancestor_path(a,c).
+path_assigned_at(c,p) :- path_assigned_at(a,p), ancestor_path(a,c).
+path_accessed_at(c,p) :- path_accessed_at(a,p), ancestor_path(a,c).
+path_begins_with_var(c,v) :- path_begins_with_var(a,v), ancestor_path(a,c).
+cfg_node(p) :- cfg_edge(p,_).
+cfg_node(p) :- cfg_edge(_,p).
+placeholder_origin(o) :- universal_region(o).
+known_contains(o,l) :- placeholder(o,l).
+known_contains(b,l) :- known_contains(a,l), known_placeholder_subset_input(a,b).
+known_placeholder_subset(a,b) :- known_placeholder_subset_input(a,b).
+known_placeholder_subset(a,c) :- known_placeholder_subset(a,b), known_placeholder_subset_input(b,c).
+.output ancestor_path
+.output path_moved_at
+.output path_assigned_at
+.output path_accessed_at
+.output path_begins_with_var
+.output cfg_node
+.output placeholder_origin
+.output known_contains
+.output known_placeholder_subset

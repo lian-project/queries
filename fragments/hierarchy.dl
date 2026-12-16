@@ -1,0 +1,29 @@
+.decl DirectSubclass(a:unsigned,b:unsigned)
+.decl DirectSuperclass(a:unsigned,b:unsigned)
+.decl DirectSuperinterface(a:unsigned,b:unsigned)
+.decl Subclass(a:unsigned,b:unsigned)
+.decl Superclass(a:unsigned,b:unsigned)
+.decl Superinterface(a:unsigned,b:unsigned)
+.input DirectSuperclass(filename="DirectSuperclass.csv", delimiter="\t")
+.input DirectSuperinterface(filename="DirectSuperinterface.csv", delimiter="\t")
+DirectSubclass(a, c) :-
+  DirectSuperclass(a, c).
+Subclass(c, a) :-
+  DirectSubclass(a, c).
+Subclass(c, a) :-
+  Subclass(b, a),
+  DirectSubclass(b, c).
+Superclass(c, a) :-
+  Subclass(a, c).
+Superinterface(k, c) :-
+  DirectSuperinterface(c, k).
+Superinterface(k, c) :-
+  DirectSuperinterface(c, j),
+  Superinterface(k, j).
+Superinterface(k, c) :-
+  DirectSuperclass(c, super),
+  Superinterface(k, super).
+.output DirectSubclass
+.output Subclass
+.output Superclass
+.output Superinterface

@@ -1,0 +1,6 @@
+id	title	source	inputs	outputs	runner
+scala-rule/118	New assignments (rounds 48, 162, 344)	here:sql/scala/118.sql	delta_assign, varpointsto	heap, to	here:sql/README.md
+scala-rule/119	New points-to pairs (rounds 48, 187, 368)	here:sql/scala/119.sql	assign, delta_varpointsto	heap, to	here:sql/README.md
+scala-rule/129	Array loads (rounds 58, 226, 354)	here:sql/scala/129.sql	reachable, loadarrayindex, varpointsto, delta_arrayindexpointsto, var_type, heapallocation_type, componenttype, supertypeof	heap, to	here:sql/README.md
+scala-rule/132	Instance field loads (rounds 55, 186, 362)	here:sql/scala/132.sql	reachable, loadinstancefield, varpointsto, delta_instancefieldpointsto	heap, to	here:sql/README.md
+scala-rule/138	Instance field stores (rounds 44, 187, 367)	here:sql/scala/138.sql	reachable, storeinstancefield, delta_varpointsto, varpointsto	heap, fld, baseheap	here:sql/README.md

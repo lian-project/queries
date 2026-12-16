@@ -1,0 +1,229 @@
+.decl ActualParam(c0:unsigned,c1:unsigned,c2:unsigned)
+.decl AssignCast(c0:unsigned,c1:unsigned,c2:unsigned,c3:unsigned)
+.decl AssignHeapAllocation(c0:unsigned,c1:unsigned,c2:unsigned)
+.decl AssignLocal(c0:unsigned,c1:unsigned,c2:unsigned)
+.decl AssignReturnValue(c0:unsigned,c1:unsigned)
+.decl ClassInitializer(c0:unsigned,c1:unsigned)
+.decl ComponentType(c0:unsigned,c1:unsigned)
+.decl DirectSuperclass(c0:unsigned,c1:unsigned)
+.decl DirectSuperinterface(c0:unsigned,c1:unsigned)
+.decl Field_DeclaringType(c0:unsigned,c1:unsigned)
+.decl FormalParam(c0:unsigned,c1:unsigned,c2:unsigned)
+.decl HeapAllocation_Type(c0:unsigned,c1:unsigned)
+.decl Instruction_Method(c0:unsigned,c1:unsigned)
+.decl LoadArrayIndex(c0:unsigned,c1:unsigned,c2:unsigned)
+.decl LoadInstanceField(c0:unsigned,c1:unsigned,c2:unsigned,c3:unsigned)
+.decl LoadStaticField(c0:unsigned,c1:unsigned,c2:unsigned)
+.decl MainMethodDeclaration(c0:unsigned)
+.decl MethodInvocation_Method(c0:unsigned,c1:unsigned)
+.decl MethodLookup(c0:unsigned,c1:unsigned,c2:unsigned,c3:unsigned)
+.decl Method_DeclaringType(c0:unsigned,c1:unsigned)
+.decl ReturnVar(c0:unsigned,c1:unsigned)
+.decl SpecialMethodInvocation_Base(c0:unsigned,c1:unsigned)
+.decl StaticMethodInvocation(c0:unsigned,c1:unsigned,c2:unsigned)
+.decl StoreArrayIndex(c0:unsigned,c1:unsigned,c2:unsigned)
+.decl StoreInstanceField(c0:unsigned,c1:unsigned,c2:unsigned,c3:unsigned)
+.decl StoreStaticField(c0:unsigned,c1:unsigned,c2:unsigned)
+.decl SupertypeOf(c0:unsigned,c1:unsigned)
+.decl ThisVar(c0:unsigned,c1:unsigned)
+.decl Var_Type(c0:unsigned,c1:unsigned)
+.decl VirtualMethodInvocation_Base(c0:unsigned,c1:unsigned)
+.decl VirtualMethodInvocation_Descriptor(c0:unsigned,c1:unsigned)
+.decl VirtualMethodInvocation_SimpleName(c0:unsigned,c1:unsigned)
+.decl isStaticMethodInvocation_Insn(c0:unsigned)
+.decl ArrayIndexPointsTo(c0:unsigned,c1:unsigned)
+.decl Assign(c0:unsigned,c1:unsigned)
+.decl CallGraphEdge(c0:unsigned,c1:unsigned)
+.decl InitializedClass(c0:unsigned)
+.decl InstanceFieldPointsTo(c0:unsigned,c1:unsigned,c2:unsigned)
+.decl Reachable(c0:unsigned)
+.decl StaticFieldPointsTo(c0:unsigned,c1:unsigned)
+.decl VarPointsTo(c0:unsigned,c1:unsigned)
+.input ActualParam(filename="ActualParam.csv", delimiter="\t")
+.input AssignCast(filename="AssignCast.csv", delimiter="\t")
+.input AssignHeapAllocation(filename="AssignHeapAllocation.csv", delimiter="\t")
+.input AssignLocal(filename="AssignLocal.csv", delimiter="\t")
+.input AssignReturnValue(filename="AssignReturnValue.csv", delimiter="\t")
+.input ClassInitializer(filename="ClassInitializer.csv", delimiter="\t")
+.input ComponentType(filename="ComponentType.csv", delimiter="\t")
+.input DirectSuperclass(filename="DirectSuperclass.csv", delimiter="\t")
+.input DirectSuperinterface(filename="DirectSuperinterface.csv", delimiter="\t")
+.input Field_DeclaringType(filename="Field_DeclaringType.csv", delimiter="\t")
+.input FormalParam(filename="FormalParam.csv", delimiter="\t")
+.input HeapAllocation_Type(filename="HeapAllocation_Type.csv", delimiter="\t")
+.input Instruction_Method(filename="Instruction_Method.csv", delimiter="\t")
+.input LoadArrayIndex(filename="LoadArrayIndex.csv", delimiter="\t")
+.input LoadInstanceField(filename="LoadInstanceField.csv", delimiter="\t")
+.input LoadStaticField(filename="LoadStaticField.csv", delimiter="\t")
+.input MainMethodDeclaration(filename="MainMethodDeclaration.csv", delimiter="\t")
+.input MethodInvocation_Method(filename="MethodInvocation_Method.csv", delimiter="\t")
+.input MethodLookup(filename="MethodLookup.csv", delimiter="\t")
+.input Method_DeclaringType(filename="Method_DeclaringType.csv", delimiter="\t")
+.input ReturnVar(filename="ReturnVar.csv", delimiter="\t")
+.input SpecialMethodInvocation_Base(filename="SpecialMethodInvocation_Base.csv", delimiter="\t")
+.input StaticMethodInvocation(filename="StaticMethodInvocation.csv", delimiter="\t")
+.input StoreArrayIndex(filename="StoreArrayIndex.csv", delimiter="\t")
+.input StoreInstanceField(filename="StoreInstanceField.csv", delimiter="\t")
+.input StoreStaticField(filename="StoreStaticField.csv", delimiter="\t")
+.input SupertypeOf(filename="SupertypeOf.csv", delimiter="\t")
+.input ThisVar(filename="ThisVar.csv", delimiter="\t")
+.input Var_Type(filename="Var_Type.csv", delimiter="\t")
+.input VirtualMethodInvocation_Base(filename="VirtualMethodInvocation_Base.csv", delimiter="\t")
+.input VirtualMethodInvocation_Descriptor(filename="VirtualMethodInvocation_Descriptor.csv", delimiter="\t")
+.input VirtualMethodInvocation_SimpleName(filename="VirtualMethodInvocation_SimpleName.csv", delimiter="\t")
+.input isStaticMethodInvocation_Insn(filename="isStaticMethodInvocation_Insn.csv", delimiter="\t")
+InitializedClass(superclass) :-
+   InitializedClass(class),
+   DirectSuperclass(class, superclass).
+InitializedClass(superinterface) :-
+   InitializedClass(classOrInterface),
+   DirectSuperinterface(classOrInterface, superinterface).
+InitializedClass(class) :-
+   MainMethodDeclaration(method),
+   Method_DeclaringType(method, class).
+InitializedClass(class) :-
+   Reachable(inmethod),
+   AssignHeapAllocation(heap, _, inmethod),
+   HeapAllocation_Type(heap, class).
+InitializedClass(class) :-
+   Reachable(inmethod),
+   Instruction_Method(invocation, inmethod),
+   isStaticMethodInvocation_Insn(invocation),
+   MethodInvocation_Method(invocation, signature),
+   Method_DeclaringType(signature, class).
+InitializedClass(classOrInterface) :-
+   Reachable(inmethod),
+   StoreStaticField(_, signature, inmethod),
+   Field_DeclaringType(signature, classOrInterface).
+InitializedClass(classOrInterface) :-
+   Reachable(inmethod),
+   LoadStaticField(signature, _, inmethod),
+   Field_DeclaringType(signature, classOrInterface).
+Reachable(clinit) :-
+   InitializedClass(class),
+   ClassInitializer(class, clinit).
+Assign(actual, formal) :-
+  CallGraphEdge(invocation, method),
+  FormalParam(index, method, formal),
+  ActualParam(index, invocation, actual).
+Assign(return, local) :-
+  CallGraphEdge(invocation, method),
+  ReturnVar(return, method),
+  AssignReturnValue(invocation, local).
+VarPointsTo(heap, var) :-
+  AssignHeapAllocation(heap, var, inMethod),
+  Reachable(inMethod).
+VarPointsTo(heap, to) :-
+  Assign(from, to),
+  VarPointsTo(heap, from).
+VarPointsTo(heap, to) :-
+  Reachable(inmethod),
+  AssignLocal(from, to, inmethod),
+  VarPointsTo(heap, from).
+VarPointsTo(heap, to) :-
+  Reachable(inmethod),
+  AssignCast(type, from, to, inmethod),
+  SupertypeOf(type, heaptype),
+  HeapAllocation_Type(heap, heaptype),
+  VarPointsTo(heap, from).
+ArrayIndexPointsTo(baseheap, heap) :-
+  Reachable(inmethod),
+  StoreArrayIndex(from, base, inmethod),
+  VarPointsTo(baseheap, base),
+  VarPointsTo(heap, from),
+  HeapAllocation_Type(heap, heaptype),
+  HeapAllocation_Type(baseheap, baseheaptype),
+  ComponentType(baseheaptype, componenttype),
+  SupertypeOf(componenttype, heaptype).
+VarPointsTo(heap, to) :-
+  Reachable(inmethod),
+  LoadArrayIndex(base, to, inmethod),
+  VarPointsTo(baseheap, base),
+  ArrayIndexPointsTo(baseheap, heap),
+  Var_Type(to, type),
+  HeapAllocation_Type(baseheap, baseheaptype),
+  ComponentType(baseheaptype, basecomponenttype),
+  SupertypeOf(type, basecomponenttype).
+VarPointsTo(heap, to) :-
+  Reachable(inmethod),
+  LoadInstanceField(base, signature, to, inmethod),
+  VarPointsTo(baseheap, base),
+  InstanceFieldPointsTo(heap, signature, baseheap).
+VarPointsTo(heap, to) :-
+  Reachable(inmethod),
+  LoadStaticField(fld, to, inmethod),
+  StaticFieldPointsTo(heap, fld).
+VarPointsTo(heap, this) :-
+  Reachable(inMethod),
+  Instruction_Method(invocation, inMethod),
+  VirtualMethodInvocation_Base(invocation, base),
+  VarPointsTo(heap, base),
+  HeapAllocation_Type(heap, heaptype),
+  VirtualMethodInvocation_SimpleName(invocation, simplename),
+  VirtualMethodInvocation_Descriptor(invocation, descriptor),
+  MethodLookup(simplename, descriptor, heaptype, toMethod),
+  ThisVar(toMethod, this).
+InstanceFieldPointsTo(heap, fld, baseheap) :-
+  Reachable(inmethod),
+  StoreInstanceField(from, base, fld, inmethod),
+  VarPointsTo(heap, from),
+  VarPointsTo(baseheap, base).
+StaticFieldPointsTo(heap, fld) :-
+  Reachable(inmethod),
+  StoreStaticField(from, fld, inmethod),
+  VarPointsTo(heap, from).
+Reachable(toMethod) :-
+  Reachable(inMethod),
+  Instruction_Method(invocation, inMethod),
+  VirtualMethodInvocation_Base(invocation, base),
+  VarPointsTo(heap, base),
+  HeapAllocation_Type(heap, heaptype),
+  VirtualMethodInvocation_SimpleName(invocation, simplename),
+  VirtualMethodInvocation_Descriptor(invocation, descriptor),
+  MethodLookup(simplename, descriptor, heaptype, toMethod).
+CallGraphEdge(invocation, toMethod) :-
+  Reachable(inMethod),
+  Instruction_Method(invocation, inMethod),
+  VirtualMethodInvocation_Base(invocation, base),
+  VarPointsTo(heap, base),
+  HeapAllocation_Type(heap, heaptype),
+  VirtualMethodInvocation_SimpleName(invocation, simplename),
+  VirtualMethodInvocation_Descriptor(invocation, descriptor),
+  MethodLookup(simplename, descriptor, heaptype, toMethod).
+Reachable(tomethod) :-
+  Reachable(inmethod),
+  StaticMethodInvocation(invocation, tomethod, inmethod).
+CallGraphEdge(invocation, tomethod) :-
+  Reachable(inmethod),
+  StaticMethodInvocation(invocation, tomethod, inmethod).
+Reachable(tomethod) :-
+  Reachable(inmethod),
+  Instruction_Method(invocation, inmethod),
+  SpecialMethodInvocation_Base(invocation, base),
+  VarPointsTo(heap, base),
+  MethodInvocation_Method(invocation, tomethod),
+  ThisVar(tomethod, this).
+CallGraphEdge(invocation, tomethod) :-
+  Reachable(inmethod),
+  Instruction_Method(invocation, inmethod),
+  SpecialMethodInvocation_Base(invocation, base),
+  VarPointsTo(heap, base),
+  MethodInvocation_Method(invocation, tomethod),
+  ThisVar(tomethod, this).
+VarPointsTo(heap, this) :-
+  Reachable(inmethod),
+  Instruction_Method(invocation, inmethod),
+  SpecialMethodInvocation_Base(invocation, base),
+  VarPointsTo(heap, base),
+  MethodInvocation_Method(invocation, tomethod),
+  ThisVar(tomethod, this).
+Reachable(method) :-
+  MainMethodDeclaration(method).
+.output ArrayIndexPointsTo
+.output Assign
+.output CallGraphEdge
+.output InitializedClass
+.output InstanceFieldPointsTo
+.output Reachable
+.output StaticFieldPointsTo
+.output VarPointsTo

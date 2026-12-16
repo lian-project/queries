@@ -1,0 +1,17 @@
+.decl r_used(c0:symbol)
+.decl r_uses(c0:symbol,c1:symbol)
+.decl r_unused(c0:symbol,c1:symbol)
+.decl r_defined(c0:symbol,c1:symbol)
+.decl r_testName(c0:symbol)
+.decl r_name(c0:symbol,c1:symbol)
+.decl r_crossFile(c0:symbol,c1:symbol,c2:symbol)
+.input r_defined(IO="file", filename="r_defined.facts", delimiter="\t")
+.input r_uses(IO="file", filename="r_uses.facts", delimiter="\t")
+.input r_name(IO="file", filename="r_name.facts", delimiter="\t")
+r_used(s) :- r_uses(_,s).
+r_unused(s,f) :- r_defined(s,f), !r_used(s).
+r_testName(s) :- r_name(s,t), match("test_.*",t).
+r_crossFile(s,f,g) :- r_uses(g,s), r_defined(s,f), f != g.
+.printsize r_unused
+.printsize r_testName
+.printsize r_crossFile

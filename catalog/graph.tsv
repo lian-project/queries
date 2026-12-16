@@ -1,0 +1,12 @@
+id	title	source	inputs	outputs	runner
+graph/tc	Transitive closure (TC, tc-chain, tc-random)	here:graph/tc.dl	edge	Ordered pairs connected by one or more edges	here:graph/README.md
+graph/sg	Same generation (SG)	here:graph/sg.dl	edge	Pairs reached at equal depth from distinct siblings, including later convergence	here:graph/README.md
+graph/sg-strict	Strict same generation	here:graph/sg-strict.dl	edge	Same-generation pairs that stay distinct at every step	here:graph/README.md
+graph/cspa	Context-sensitive pointer analysis (CSPA)	here:graph/cspa.dl	assign, deref	Value flow, memory aliases and value aliases	here:graph/README.md
+graph/andersen	Andersen points-to analysis	here:graph/andersen.dl	addr, assign, loads, store	Pointer and allocation pairs through assignment, load and store	here:graph/README.md
+graph/galen	Galen description logic closure	here:graph/galen.dl	pin, qin, roles, conjunction, subrole, existsrel	Inferred class subsumptions and role edges	here:graph/README.md
+graph/reach	Reachability from seeds	here:graph/reach.dl	edge, seed	Seeds and every node reachable from them	here:graph/README.md
+graph/unreachable	Complement of reachability	here:graph/unreachable.dl	edge, seed, node	Reached nodes and the remaining nodes in the supplied universe	here:graph/README.md
+graph/directed	Directed triangle witnesses	here:graph/directed.dl	edge	Triples with edges a to b, b to c and a to c	here:graph/README.md
+graph/code	Symbol usage and test names	here:graph/code.dl	defined, uses, name	Unused definitions, names starting with test_ and cross-file uses	here:graph/README.md
+graph/degrees	Out-degree aggregation	here:graph/degrees.dl	edge	Distinct outgoing degree per source and maximum out-degree	here:graph/README.md

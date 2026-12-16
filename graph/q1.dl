@@ -1,0 +1,17 @@
+.decl r_answer(c0:number,c1:number,c2:number,c3:number,c4:number,c5:number,c6:number,c7:number)
+.decl r_reply(c0:number,c1:number)
+.decl r_tag(c0:number,c1:number)
+.decl r_container(c0:number,c1:number)
+.decl r_member(c0:number,c1:number)
+.decl r_location(c0:number,c1:number)
+.decl r_country(c0:number,c1:number)
+.decl r_kind(c0:number,c1:number)
+.input r_location(IO="file", filename="r_location.facts", delimiter="\t")
+.input r_country(IO="file", filename="r_country.facts", delimiter="\t")
+.input r_member(IO="file", filename="r_member.facts", delimiter="\t")
+.input r_container(IO="file", filename="r_container.facts", delimiter="\t")
+.input r_reply(IO="file", filename="r_reply.facts", delimiter="\t")
+.input r_tag(IO="file", filename="r_tag.facts", delimiter="\t")
+.input r_kind(IO="file", filename="r_kind.facts", delimiter="\t")
+r_answer(p,f,o,r,t,c,n,k) :- r_reply(r,o), r_tag(r,t), r_container(f,o), r_member(f,p), r_location(p,c), r_country(c,n), r_kind(t,k).
+.printsize r_answer

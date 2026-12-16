@@ -1,0 +1,11 @@
+.decl r_answer(c0:number,c1:number,c2:number,c3:number)
+.decl r_reply(c0:number,c1:number)
+.decl r_commentauthor(c0:number,c1:number)
+.decl r_postauthor(c0:number,c1:number)
+.decl r_knows(c0:number,c1:number)
+.input r_knows(IO="file", filename="r_knows.facts", delimiter="\t")
+.input r_commentauthor(IO="file", filename="r_commentauthor.facts", delimiter="\t")
+.input r_postauthor(IO="file", filename="r_postauthor.facts", delimiter="\t")
+.input r_reply(IO="file", filename="r_reply.facts", delimiter="\t")
+r_answer(a,b,r,o) :- r_reply(r,o), r_commentauthor(r,a), r_postauthor(o,b), r_knows(a,b).
+.printsize r_answer

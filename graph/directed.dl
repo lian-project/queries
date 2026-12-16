@@ -1,0 +1,5 @@
+.decl r_triangles(c0:number,c1:number,c2:number)
+.decl r_edge(c0:number,c1:number)
+.input r_edge(IO="file", filename="r_edge.facts", delimiter="\t")
+r_triangles(a,b,c) :- r_edge(a,b), r_edge(b,c), r_edge(a,c).
+.printsize r_triangles

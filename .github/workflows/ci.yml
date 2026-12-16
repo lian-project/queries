@@ -1,0 +1,36 @@
+name: Workloads
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: lian-project/mini-linq
+          ref: 504605d244500a6cba2fa60cc9c410bceb9eed6d
+          path: target/mini-linq
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: lian-project/srdatalog
+          ref: 20c46ce921baadcabe53d67da15406a9700691b9
+          path: target/srdatalog
+          persist-credentials: false
+      - run: python3 queries.py --check --mini-linq target/mini-linq --srdatalog target/srdatalog
+  ports:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_INCREMENTAL: '0'
+      CARGO_BUILD_JOBS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: cargo check --locked --bins

@@ -1,0 +1,7 @@
+.decl r_answer(c0:number,c1:number,c2:number,c3:number)
+.decl r_tag(c0:number,c1:number)
+.decl r_reply(c0:number,c1:number)
+.input r_tag(IO="file", filename="r_tag.facts", delimiter="\t")
+.input r_reply(IO="file", filename="r_reply.facts", delimiter="\t")
+r_answer(m,t,r,u) :- r_tag(m,t), r_reply(r,m), r_tag(r,u), t != u, !r_tag(r,t).
+.printsize r_answer

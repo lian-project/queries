@@ -1,0 +1,41 @@
+[workspace]
+resolver = "2"
+members = ["../codeql/ssa/gpu", "../codeql/stage1/gpu"]
+
+[workspace.dependencies]
+cq-datalog = { git = "https://github.com/lian-project/srdatalog.git", rev = "20c46ce921baadcabe53d67da15406a9700691b9" }
+cq-datalog-canonical = { git = "https://github.com/lian-project/srdatalog.git", rev = "20c46ce921baadcabe53d67da15406a9700691b9" }
+cq-gpu-datalog = { git = "https://github.com/lian-project/srdatalog.git", rev = "20c46ce921baadcabe53d67da15406a9700691b9" }
+gpu-datalog-runtime = { git = "https://github.com/lian-project/srdatalog.git", rev = "20c46ce921baadcabe53d67da15406a9700691b9" }
+cuda-core = { git = "https://github.com/Lian-Project/cuda-oxide.git", rev = "57eacecc081fe1809a815ae4ca32643884dce15b" }
+cuda-device = { git = "https://github.com/Lian-Project/cuda-oxide.git", rev = "57eacecc081fe1809a815ae4ca32643884dce15b" }
+cuda-host = { git = "https://github.com/Lian-Project/cuda-oxide.git", rev = "57eacecc081fe1809a815ae4ca32643884dce15b" }
+cq-gpu-runtime = { git = "https://github.com/lian-project/mini-linq.git", rev = "e5fb65ad166fd9b74a1c0287128bfaf1f6c2d7ed" }
+cq-gpu-sequence = { git = "https://github.com/lian-project/mini-linq.git", rev = "e5fb65ad166fd9b74a1c0287128bfaf1f6c2d7ed" }
+cq-gpu-sequence-runtime = { git = "https://github.com/lian-project/mini-linq.git", rev = "e5fb65ad166fd9b74a1c0287128bfaf1f6c2d7ed" }
+cq-storage = { git = "https://github.com/lian-project/mini-linq.git", rev = "e5fb65ad166fd9b74a1c0287128bfaf1f6c2d7ed" }
+gpu-relational-runtime = { git = "https://github.com/lian-project/mini-linq.git", rev = "e5fb65ad166fd9b74a1c0287128bfaf1f6c2d7ed" }
+mini-linq = { git = "https://github.com/lian-project/mini-linq.git", rev = "e5fb65ad166fd9b74a1c0287128bfaf1f6c2d7ed" }
+
+# Dependency workspace patches are not inherited by Cargo consumers.
+[patch."https://github.com/Lian-Project/rccl.git"]
+rccl-cub = { git = "https://github.com/lian-project/mini-linq.git", rev = "e5fb65ad166fd9b74a1c0287128bfaf1f6c2d7ed" }
+rccl-memory = { git = "https://github.com/lian-project/mini-linq.git", rev = "e5fb65ad166fd9b74a1c0287128bfaf1f6c2d7ed" }
+
+[patch."https://github.com/Lian-Project/cuda-oxide.git"]
+cuda-core = { git = "https://github.com/lian-project/mini-linq.git", rev = "e5fb65ad166fd9b74a1c0287128bfaf1f6c2d7ed" }
+cuda-host = { git = "https://github.com/lian-project/mini-linq.git", rev = "e5fb65ad166fd9b74a1c0287128bfaf1f6c2d7ed" }
+
+[profile.release]
+lto = false
+# Compile independent runtime modules and generated non-inlined query runners
+# concurrently; a single unit serializes LLVM across the dependency chain.
+codegen-units = 16
+
+# Proc macros and their pass crates run the whole Datalog/CQ compiler during
+# expansion; Cargo's build-override default (opt-level 0) leaves them unoptimized.
+[profile.release.build-override]
+opt-level = 3
+
+[profile.dev.build-override]
+opt-level = 3

@@ -1,0 +1,11 @@
+.decl r_answer(c0:number,c1:number,c2:number,c3:number,c4:number)
+.decl r_tag(c0:number,c1:number)
+.decl r_creator(c0:number,c1:number)
+.decl r_reply(c0:number,c1:number)
+.decl r_likes(c0:number,c1:number)
+.input r_tag(IO="file", filename="r_tag.facts", delimiter="\t")
+.input r_creator(IO="file", filename="r_creator.facts", delimiter="\t")
+.input r_reply(IO="file", filename="r_reply.facts", delimiter="\t")
+.input r_likes(IO="file", filename="r_likes.facts", delimiter="\t")
+r_answer(m,t,c,r,l) :- r_tag(m,t), r_creator(m,c), r_reply(r,m), r_likes(l,m).
+.printsize r_answer

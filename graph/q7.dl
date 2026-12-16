@@ -1,0 +1,24 @@
+.decl r_hasreply(c0:number)
+.decl r_reply(c0:number,c1:number)
+.decl r_haslike(c0:number)
+.decl r_likes(c0:number,c1:number)
+.decl r_both(c0:number,c1:number,c2:number,c3:number,c4:number)
+.decl r_tag(c0:number,c1:number)
+.decl r_creator(c0:number,c1:number)
+.decl r_reply_only(c0:number,c1:number,c2:number,c3:number)
+.decl r_like_only(c0:number,c1:number,c2:number,c3:number)
+.decl r_neither(c0:number,c1:number,c2:number)
+.input r_tag(IO="file", filename="r_tag.facts", delimiter="\t")
+.input r_creator(IO="file", filename="r_creator.facts", delimiter="\t")
+.input r_reply(IO="file", filename="r_reply.facts", delimiter="\t")
+.input r_likes(IO="file", filename="r_likes.facts", delimiter="\t")
+r_hasreply(m) :- r_reply(_,m).
+r_haslike(m) :- r_likes(_,m).
+r_both(m,t,c,r,l) :- r_tag(m,t), r_creator(m,c), r_reply(r,m), r_likes(l,m).
+r_reply_only(m,t,c,r) :- r_tag(m,t), r_creator(m,c), r_reply(r,m), !r_haslike(m).
+r_like_only(m,t,c,l) :- r_tag(m,t), r_creator(m,c), r_likes(l,m), !r_hasreply(m).
+r_neither(m,t,c) :- r_tag(m,t), r_creator(m,c), !r_hasreply(m), !r_haslike(m).
+.printsize r_both
+.printsize r_reply_only
+.printsize r_like_only
+.printsize r_neither

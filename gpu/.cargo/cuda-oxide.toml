@@ -1,0 +1,5 @@
+default-arch = "sm_89"
+
+[env]
+# cargo-oxide preserves device codegen and provenance-checks build-time cubin assembly.
+CUDA_OXIDE_MATERIALIZE_CUBIN = "1"

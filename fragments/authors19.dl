@@ -1,0 +1,55 @@
+.decl cfg_edge(p:number, q:number)
+.decl universal_region(o:number)
+.decl child_path(c:number, a:number)
+.decl path_is_var(x:number, v:number)
+.decl path_moved_at_base(x:number, p:number)
+.decl path_assigned_at_base(x:number, p:number)
+.decl path_accessed_at_base(x:number, p:number)
+.decl ancestor_path(a:number, c:number)
+.decl path_moved_at(x:number, p:number)
+.decl path_assigned_at(x:number, p:number)
+.decl path_accessed_at(x:number, p:number)
+.decl path_begins_with_var(x:number, v:number)
+.decl path_maybe_initialized_on_exit(x:number, p:number)
+.decl path_maybe_uninitialized_on_exit(x:number, p:number)
+.decl var_maybe_partly_initialized_on_exit(v:number, p:number)
+.decl var_maybe_partly_initialized_on_entry(v:number, p:number)
+.decl origin_live_on_entry(o:number, p:number)
+.decl cfg_node(p:number)
+.input cfg_edge(filename="cfg_edge.facts", delimiter="\t")
+.input universal_region(filename="universal_region.facts", delimiter="\t")
+.input child_path(filename="child_path.facts", delimiter="\t")
+.input path_is_var(filename="path_is_var.facts", delimiter="\t")
+.input path_moved_at_base(filename="path_moved_at_base.facts", delimiter="\t")
+.input path_assigned_at_base(filename="path_assigned_at_base.facts", delimiter="\t")
+.input path_accessed_at_base(filename="path_accessed_at_base.facts", delimiter="\t")
+ancestor_path(c,a) :- child_path(c,a).
+ancestor_path(g,c) :- ancestor_path(a,c), child_path(a,g).
+path_moved_at(x,p) :- path_moved_at_base(x,p).
+path_assigned_at(x,p) :- path_assigned_at_base(x,p).
+path_accessed_at(x,p) :- path_accessed_at_base(x,p).
+path_begins_with_var(x,x) :- path_is_var(x,_).
+path_moved_at(c,p) :- path_moved_at(a,p), ancestor_path(a,c).
+path_assigned_at(c,p) :- path_assigned_at(a,p), ancestor_path(a,c).
+path_accessed_at(c,p) :- path_accessed_at(a,p), ancestor_path(a,c).
+path_begins_with_var(c,v) :- path_begins_with_var(a,v), ancestor_path(a,c).
+path_maybe_initialized_on_exit(x,p) :- path_assigned_at(x,p).
+path_maybe_uninitialized_on_exit(x,p) :- path_moved_at(x,p).
+path_maybe_initialized_on_exit(x,q) :- path_maybe_initialized_on_exit(x,p), cfg_edge(p,q), !path_moved_at(x,q).
+path_maybe_uninitialized_on_exit(x,q) :- path_maybe_uninitialized_on_exit(x,p), cfg_edge(p,q), !path_assigned_at(x,q).
+var_maybe_partly_initialized_on_exit(v,p) :- path_maybe_initialized_on_exit(x,p), path_begins_with_var(x,v).
+var_maybe_partly_initialized_on_entry(v,q) :- var_maybe_partly_initialized_on_exit(v,p), cfg_edge(p,q).
+cfg_node(p) :- cfg_edge(p,_).
+cfg_node(p) :- cfg_edge(_,p).
+origin_live_on_entry(o,p) :- cfg_node(p), universal_region(o).
+.output ancestor_path
+.output path_moved_at
+.output path_assigned_at
+.output path_accessed_at
+.output path_begins_with_var
+.output path_maybe_initialized_on_exit
+.output path_maybe_uninitialized_on_exit
+.output var_maybe_partly_initialized_on_exit
+.output var_maybe_partly_initialized_on_entry
+.output origin_live_on_entry
+.output cfg_node

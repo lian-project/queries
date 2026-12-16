@@ -1,0 +1,2 @@
+id	title	source	inputs	outputs	runner
+load/lineitem	CSV and Parquet line-item loading (load)	ml:benchmarks/workloads/e2e/benches/load.rs#L5	Matching million-row files with order key, line number, decimal price, ship date and comment	Identical decoded rows, median load time, rows per second and file throughput by format	ml:benchmarks/workloads/e2e/benches/load.rs#L31

@@ -1,0 +1,92 @@
+// CodeQL 2.25.5 C++ control flow. Only the node-level CFGs and seeds
+// are inputs. The nine block/node relations are exported as sets.
+.decl Node(n:unsigned)
+.input Node
+.decl Ext(a:unsigned, b:unsigned)
+.input Ext
+.decl Adapt(a:unsigned, b:unsigned)
+.input Adapt
+.decl Root(n:unsigned)
+.input Root
+.decl Body(n:unsigned)
+.input Body
+.decl Catch(h:unsigned, t:unsigned)
+.input Catch
+
+.decl Incoming(n:unsigned)
+.decl Outgoing(n:unsigned)
+.decl Split(n:unsigned)
+.decl Start(n:unsigned)
+.decl Step(a:unsigned, b:unsigned)
+.decl Primitive(n:unsigned, b:unsigned, pos:unsigned)
+.output Primitive
+.decl Continues(n:unsigned)
+.decl PEdge(b:unsigned, s:unsigned)
+.output PEdge
+
+Incoming(n) :- Ext(_,n).
+Outgoing(n) :- Ext(n,_).
+Split(n) :- Ext(n,a), Ext(n,b), a != b, Node(n), Node(a), Node(b).
+Start(n) :- Root(n).
+Start(n) :- Ext(a,n), Ext(b,n), a != b.
+Start(n) :- Split(a), Ext(a,n).
+Start(n) :- Outgoing(n), !Incoming(n).
+Step(a,n) :- Ext(a,n), !Start(n).
+Primitive(b,b,0) :- Start(b).
+Primitive(n,b,p+1) :- Primitive(a,b,p), Step(a,n).
+Continues(n) :- Step(n,_).
+PEdge(b,s) :- Primitive(n,b,_), !Continues(n), Ext(n,s), Start(s).
+
+// A pruned incoming edge can introduce a new entry. Relabel only split blocks.
+.decl HasPred(n:unsigned)
+.decl Extra(n:unsigned)
+.decl Entry(n:unsigned)
+.decl Broken(b:unsigned)
+.decl Relabel(n:unsigned, b:unsigned, pos:unsigned)
+.decl Member(n:unsigned, b:unsigned, pos:unsigned)
+.output Member
+.decl Next(n:unsigned)
+.decl Last(n:unsigned, b:unsigned, pos:unsigned)
+.decl Length(b:unsigned, len:unsigned)
+.output Length
+.decl Edge(b:unsigned, s:unsigned)
+.output Edge
+
+HasPred(n) :- Adapt(_,n).
+Extra(n) :- Node(n), Outgoing(n), !HasPred(n), !Start(n).
+Entry(n) :- Start(n), Node(n).
+Entry(n) :- Extra(n).
+Broken(b) :- Primitive(n,b,_), Extra(n).
+Relabel(b,b,0) :- Broken(b), Entry(b).
+Relabel(b,b,0) :- Extra(b).
+Relabel(n,b,p+1) :- Relabel(a,b,p), Ext(a,n), Node(n), !Entry(n).
+Member(n,b,p) :- Primitive(n,b,p), !Broken(b), Entry(b), Node(n).
+Member(n,b,p) :- Relabel(n,b,p).
+Next(n) :- Ext(n,a), Node(a), !Entry(a).
+Last(n,b,p) :- Member(n,b,p), !Next(n).
+Length(b,p+1) :- Last(_,b,p).
+Edge(b,s) :- Last(n,b,_), Adapt(n,s), Entry(s).
+
+// Node reachability is distinct from the complement of unreachable().
+.decl Path(b:unsigned, s:unsigned)
+.decl Loop(b:unsigned)
+.output Loop
+.decl Reached(b:unsigned)
+.output Reached
+.decl ReachedNode(n:unsigned)
+.decl Reachable(n:unsigned)
+.output Reachable
+.decl Unreachable(n:unsigned)
+.output Unreachable
+
+Path(b,s) :- Edge(b,s).
+Path(b,t) :- Path(b,s), Edge(s,t).
+Loop(b) :- Path(b,b).
+Reached(b) :- Entry(b), Body(b).
+Reached(h) :- Reached(b), Member(t,b,_), Catch(h,t), Entry(h).
+Reached(s) :- Reached(b), Edge(b,s).
+Unreachable(n) :- Member(n,b,_), !Reached(b).
+ReachedNode(n) :- Root(n).
+ReachedNode(n) :- ReachedNode(a), Adapt(a,n).
+Reachable(n) :- ReachedNode(n).
+Reachable(n) :- Node(n), !Incoming(n), !Outgoing(n).

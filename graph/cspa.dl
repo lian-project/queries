@@ -1,0 +1,20 @@
+.decl r_value_flow(c0:number,c1:number)
+.decl r_assign(c0:number,c1:number)
+.decl r_memory_alias(c0:number,c1:number)
+.decl r_deref(c0:number,c1:number)
+.decl r_value_alias(c0:number,c1:number)
+.input r_assign(IO="file", filename="r_assign.facts", delimiter="\t")
+.input r_deref(IO="file", filename="r_deref.facts", delimiter="\t")
+r_value_flow(x,y) :- r_assign(x,y).
+r_value_flow(x,x) :- r_assign(x,_).
+r_value_flow(x,x) :- r_assign(_,x).
+r_memory_alias(x,x) :- r_assign(x,_).
+r_memory_alias(x,x) :- r_assign(_,x).
+r_value_flow(x,y) :- r_assign(x,z), r_memory_alias(z,y).
+r_value_flow(x,y) :- r_value_flow(x,z), r_value_flow(z,y).
+r_memory_alias(x,w) :- r_deref(y,x), r_value_alias(y,z), r_deref(z,w).
+r_value_alias(x,y) :- r_value_flow(z,x), r_value_flow(z,y).
+r_value_alias(x,y) :- r_value_flow(z,x), r_memory_alias(z,w), r_value_flow(w,y).
+.printsize r_value_flow
+.printsize r_memory_alias
+.printsize r_value_alias

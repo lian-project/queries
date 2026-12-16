@@ -1,0 +1,7 @@
+id	title	source	inputs	outputs	runner
+fragments/core	DOOP recursive core	here:fragments/core.dl	Java facts with precomputed type and method lookup tables	Eight sets for class initialization, call graph, reachability, assignments and points-to	here:fragments/README.md
+fragments/hierarchy	DOOP class hierarchy	here:fragments/hierarchy.dl	Direct superclass and interface links	Direct subclasses, subclasses, superclasses and inherited interfaces	here:fragments/README.md
+fragments/positive	Polonius positive fragment	here:fragments/positive.dl	Control flow, paths, moves, assignments, accesses and placeholders	Nine sets including ancestors, path facts and placeholder closure	here:fragments/README.md
+fragments/authors19	Polonius original 19-rule control	here:fragments/authors19.dl	Control flow, universal regions and base path facts	Eleven sets for path propagation, initialization and liveness; not the corrected Naive analysis	here:fragments/README.md
+fragments/address	ddisasm address propagation	here:fragments/address.dl	Def-use, use sites, PC, load, store and stack relations	Address, register and type of each definition used for addressing	here:fragments/README.md
+fragments/addrkeys	ddisasm address propagation on interned keys	here:fragments/addrkeys.dl	Keyed def-use, address, load, store and stack links	Encoded node and type pairs in state	here:fragments/README.md

@@ -1,0 +1,2 @@
+id	title	source	inputs	outputs	runner
+polonius/naive	Polonius Naive: Rust borrow checking (guarded, ordered, linear)	sr:applications/polonius/shared/src/mini_engine.rs#L23	Rust compiler facts for one body or a batch: control flow, moves and assignments, variable uses and drops, loans and region constraints	22 relations tracking initialization, liveness, region subsets and loan propagation, including move_error, subset_error and invalidated live loans	sr:applications/polonius/engines/mini/src/main.rs

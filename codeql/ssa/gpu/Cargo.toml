@@ -1,0 +1,24 @@
+[package]
+workspace = "../../../gpu"
+name = "codeql-ssa-gpu"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[dependencies]
+datalog-codeql-ssa = { path = ".." }
+codeql-io = { path = "../../io" }
+cq-datalog.workspace = true
+cq-datalog-canonical.workspace = true
+cq-gpu-datalog.workspace = true
+gpu-datalog-runtime.workspace = true
+mini-linq.workspace = true
+cq-storage.workspace = true
+cq-gpu-runtime.workspace = true
+cq-gpu-sequence.workspace = true
+cq-gpu-sequence-runtime.workspace = true
+gpu-relational-runtime.workspace = true
+cuda-core.workspace = true
+cuda-device.workspace = true
+cuda-host.workspace = true
