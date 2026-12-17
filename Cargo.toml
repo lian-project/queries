@@ -8,9 +8,9 @@ edition = "2024"
 license = "MIT OR Apache-2.0"
 
 [workspace.dependencies]
-cq-datalog = { git = "https://github.com/lian-project/srdatalog.git", rev = "1429a0acb479aea5487ca88490bb803d22009f1a" }
-mini-linq = { git = "https://github.com/lian-project/mini-linq.git", rev = "dca33858af7714fb18bd94e07051361a1a2ee2a7" }
-cq-storage = { git = "https://github.com/lian-project/mini-linq.git", rev = "dca33858af7714fb18bd94e07051361a1a2ee2a7" }
+cq-datalog = { git = "https://github.com/lian-project/srdatalog.git", rev = "7675ce640f876d5d52ac9cd2c4c030bf32d41225" }
+mini-linq = { git = "https://github.com/lian-project/mini-linq.git", rev = "d15b7f76d9809c448a9367f0784f6d5693520349" }
+cq-storage = { git = "https://github.com/lian-project/mini-linq.git", rev = "d15b7f76d9809c448a9367f0784f6d5693520349" }
 
 [profile.dev.build-override]
 opt-level = 3
