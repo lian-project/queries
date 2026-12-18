@@ -10,8 +10,8 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent
 CAT = ROOT / 'catalog'
 REPOS = {
-    'ml': ('lian-project/mini-linq', 'd15b7f76d9809c448a9367f0784f6d5693520349'),
-    'sr': ('lian-project/srdatalog', '7675ce640f876d5d52ac9cd2c4c030bf32d41225'),
+    'ml': ('lian-project/mini-linq', '0da1b82bc32bc9fec67f586e505e7f2019dbfa82'),
+    'sr': ('lian-project/srdatalog', '01f09ca959984c8c8094527139e69b1e5d63bdcf'),
     'duck': ('duckdb/duckdb', 'v1.4.4'),
 }
 GROUPS = {
