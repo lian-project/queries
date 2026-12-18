@@ -5,7 +5,7 @@
 
 pub mod engine {
     datalog_codeql_ssa::ssa_engine!(evaluate, pipeline {
-        incremental = ::cq_datalog::passes::incremental(driver(delta_first););
+        seminaive = ::cq_datalog::passes::seminaive(driver(delta_first););
         storage_rewrites = [::cq_datalog_canonical::canonical(ordered), ::cq_gpu_datalog::device_storage];
         cq = pipeline {
             physical = [::cq_gpu_sequence::capture_constants];
