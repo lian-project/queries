@@ -11,7 +11,7 @@ use datalog_codeql_ssa as ssa;
 use std::{path::PathBuf, time::Instant};
 
 ssa::ssa_engine!(run_seq, pipeline {
-    incremental = ::cq_datalog::passes::incremental(driver(delta_first););
+    seminaive = ::cq_datalog::passes::seminaive(driver(delta_first););
 });
 
 fn main() -> codeql_io::Result<()> {
