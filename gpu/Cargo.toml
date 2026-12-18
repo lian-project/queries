@@ -3,28 +3,28 @@ resolver = "2"
 members = ["../codeql/ssa/gpu", "../codeql/stage1/gpu"]
 
 [workspace.dependencies]
-cq-datalog = { git = "https://github.com/lian-project/srdatalog.git", rev = "01f09ca959984c8c8094527139e69b1e5d63bdcf" }
-cq-datalog-canonical = { git = "https://github.com/lian-project/srdatalog.git", rev = "01f09ca959984c8c8094527139e69b1e5d63bdcf" }
-cq-gpu-datalog = { git = "https://github.com/lian-project/srdatalog.git", rev = "01f09ca959984c8c8094527139e69b1e5d63bdcf" }
-gpu-datalog-runtime = { git = "https://github.com/lian-project/srdatalog.git", rev = "01f09ca959984c8c8094527139e69b1e5d63bdcf" }
+cq-datalog = { git = "https://github.com/lian-project/srdatalog.git", rev = "39417ab192074acce653af05d92870e45252c344" }
+cq-datalog-canonical = { git = "https://github.com/lian-project/srdatalog.git", rev = "39417ab192074acce653af05d92870e45252c344" }
+cq-gpu-datalog = { git = "https://github.com/lian-project/srdatalog.git", rev = "39417ab192074acce653af05d92870e45252c344" }
+gpu-datalog-runtime = { git = "https://github.com/lian-project/srdatalog.git", rev = "39417ab192074acce653af05d92870e45252c344" }
 cuda-core = { git = "https://github.com/Lian-Project/cuda-oxide.git", rev = "57eacecc081fe1809a815ae4ca32643884dce15b" }
 cuda-device = { git = "https://github.com/Lian-Project/cuda-oxide.git", rev = "57eacecc081fe1809a815ae4ca32643884dce15b" }
 cuda-host = { git = "https://github.com/Lian-Project/cuda-oxide.git", rev = "57eacecc081fe1809a815ae4ca32643884dce15b" }
-cq-gpu-runtime = { git = "https://github.com/lian-project/mini-linq.git", rev = "0da1b82bc32bc9fec67f586e505e7f2019dbfa82" }
-cq-gpu-sequence = { git = "https://github.com/lian-project/mini-linq.git", rev = "0da1b82bc32bc9fec67f586e505e7f2019dbfa82" }
-cq-gpu-sequence-runtime = { git = "https://github.com/lian-project/mini-linq.git", rev = "0da1b82bc32bc9fec67f586e505e7f2019dbfa82" }
-cq-storage = { git = "https://github.com/lian-project/mini-linq.git", rev = "0da1b82bc32bc9fec67f586e505e7f2019dbfa82" }
-gpu-relational-runtime = { git = "https://github.com/lian-project/mini-linq.git", rev = "0da1b82bc32bc9fec67f586e505e7f2019dbfa82" }
-mini-linq = { git = "https://github.com/lian-project/mini-linq.git", rev = "0da1b82bc32bc9fec67f586e505e7f2019dbfa82" }
+cq-gpu-runtime = { git = "https://github.com/lian-project/mini-linq.git", rev = "704da7c639072fbd800a655ce226eb51ead2d1f5" }
+cq-gpu-sequence = { git = "https://github.com/lian-project/mini-linq.git", rev = "704da7c639072fbd800a655ce226eb51ead2d1f5" }
+cq-gpu-sequence-runtime = { git = "https://github.com/lian-project/mini-linq.git", rev = "704da7c639072fbd800a655ce226eb51ead2d1f5" }
+cq-storage = { git = "https://github.com/lian-project/mini-linq.git", rev = "704da7c639072fbd800a655ce226eb51ead2d1f5" }
+gpu-relational-runtime = { git = "https://github.com/lian-project/mini-linq.git", rev = "704da7c639072fbd800a655ce226eb51ead2d1f5" }
+mini-linq = { git = "https://github.com/lian-project/mini-linq.git", rev = "704da7c639072fbd800a655ce226eb51ead2d1f5" }
 
 # Dependency workspace patches are not inherited by Cargo consumers.
 [patch."https://github.com/Lian-Project/rccl.git"]
-rccl-cub = { git = "https://github.com/lian-project/mini-linq.git", rev = "0da1b82bc32bc9fec67f586e505e7f2019dbfa82" }
-rccl-memory = { git = "https://github.com/lian-project/mini-linq.git", rev = "0da1b82bc32bc9fec67f586e505e7f2019dbfa82" }
+rccl-cub = { git = "https://github.com/lian-project/mini-linq.git", rev = "704da7c639072fbd800a655ce226eb51ead2d1f5" }
+rccl-memory = { git = "https://github.com/lian-project/mini-linq.git", rev = "704da7c639072fbd800a655ce226eb51ead2d1f5" }
 
 [patch."https://github.com/Lian-Project/cuda-oxide.git"]
-cuda-core = { git = "https://github.com/lian-project/mini-linq.git", rev = "0da1b82bc32bc9fec67f586e505e7f2019dbfa82" }
-cuda-host = { git = "https://github.com/lian-project/mini-linq.git", rev = "0da1b82bc32bc9fec67f586e505e7f2019dbfa82" }
+cuda-core = { git = "https://github.com/lian-project/mini-linq.git", rev = "704da7c639072fbd800a655ce226eb51ead2d1f5" }
+cuda-host = { git = "https://github.com/lian-project/mini-linq.git", rev = "704da7c639072fbd800a655ce226eb51ead2d1f5" }
 
 [profile.release]
 lto = false
