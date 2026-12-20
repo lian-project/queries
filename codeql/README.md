@@ -32,7 +32,7 @@ The encoders write `relations.tsv` (name, arity, rows), little-endian row-major 
 
 ## CUDA
 
-Use the [SRDatalog CUDA prerequisites](https://github.com/lian-project/srdatalog/blob/8ef9048064e5c617f037b72c3dd134652c9c83c4/backends/gpu/README.md), including the matching cargo-oxide backend. Build from `gpu/` so Cargo uses its separate toolchain and patches. Replace `sm_89` with the target architecture.
+Use the [SRDatalog CUDA prerequisites](https://github.com/lian-project/srdatalog/blob/e26c97f3dddc55cf9ebe23f011605a1b189d5125/backends/gpu/README.md), including the matching cargo-oxide backend. Build from `gpu/` so Cargo uses its separate toolchain and patches. Replace `sm_89` with the target architecture.
 
 ```sh
 cd gpu
@@ -55,4 +55,4 @@ For VS Code and Kubernetes batches with only reference digests, compare each exp
 
 ## Sources
 
-The Rust rules come from the MiniLinq `skew/codeql` integration `67973bfb34072bef2abbcf5b0c5d316a5349f9e4`, incorporating the [SSA](https://github.com/StarGazerM/mini_linq/commit/c718bbab0aa369befca6aeedf30e0bfcdffc6169) and [Stage 1](https://github.com/StarGazerM/mini_linq/commit/3c8aaa2e9638db6d5d99e5bfbf7bfdc7ceb8beda) branches. The Soufflé controls come from `benchmarks/evaluation/closure` in the integrated project. Blocks and dominance exports remain with [SRDatalog](https://github.com/lian-project/srdatalog/tree/8ef9048064e5c617f037b72c3dd134652c9c83c4/applications/codeql-blocks).
+The Rust rules come from the MiniLinq `skew/codeql` integration `67973bfb34072bef2abbcf5b0c5d316a5349f9e4`, incorporating the [SSA](https://github.com/StarGazerM/mini_linq/commit/c718bbab0aa369befca6aeedf30e0bfcdffc6169) and [Stage 1](https://github.com/StarGazerM/mini_linq/commit/3c8aaa2e9638db6d5d99e5bfbf7bfdc7ceb8beda) branches. The Soufflé controls come from `benchmarks/evaluation/closure` in the integrated project. Blocks and dominance exports remain with [SRDatalog](https://github.com/lian-project/srdatalog/tree/e26c97f3dddc55cf9ebe23f011605a1b189d5125/applications/codeql-blocks).
