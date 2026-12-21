@@ -158,7 +158,7 @@ dependencies = [
 [[package]]
 name = "cq-datalog"
 version = "0.5.0-alpha.1"
-source = "git+https://github.com/lian-project/srdatalog.git?rev=e26c97f3dddc55cf9ebe23f011605a1b189d5125#e26c97f3dddc55cf9ebe23f011605a1b189d5125"
+source = "git+https://github.com/lian-project/srdatalog.git?rev=1cfb055218b4c86f42fabe49a4350dab4f1d61d0#1cfb055218b4c86f42fabe49a4350dab4f1d61d0"
 dependencies = [
  "cq-datalog-configuration",
  "cq-datalog-macros",
@@ -175,7 +175,7 @@ dependencies = [
 [[package]]
 name = "cq-datalog-canonical"
 version = "0.0.0"
-source = "git+https://github.com/lian-project/srdatalog.git?rev=e26c97f3dddc55cf9ebe23f011605a1b189d5125#e26c97f3dddc55cf9ebe23f011605a1b189d5125"
+source = "git+https://github.com/lian-project/srdatalog.git?rev=1cfb055218b4c86f42fabe49a4350dab4f1d61d0#1cfb055218b4c86f42fabe49a4350dab4f1d61d0"
 dependencies = [
  "cq-datalog-optimizations",
  "cq-lang-datalog-storage",
@@ -185,7 +185,7 @@ dependencies = [
 [[package]]
 name = "cq-datalog-configuration"
 version = "0.0.0"
-source = "git+https://github.com/lian-project/srdatalog.git?rev=e26c97f3dddc55cf9ebe23f011605a1b189d5125#e26c97f3dddc55cf9ebe23f011605a1b189d5125"
+source = "git+https://github.com/lian-project/srdatalog.git?rev=1cfb055218b4c86f42fabe49a4350dab4f1d61d0#1cfb055218b4c86f42fabe49a4350dab4f1d61d0"
 dependencies = [
  "cq-datalog-fork",
  "cq-datalog-seminaive",
@@ -214,7 +214,7 @@ dependencies = [
 [[package]]
 name = "cq-datalog-fork"
 version = "0.0.0"
-source = "git+https://github.com/lian-project/srdatalog.git?rev=e26c97f3dddc55cf9ebe23f011605a1b189d5125#e26c97f3dddc55cf9ebe23f011605a1b189d5125"
+source = "git+https://github.com/lian-project/srdatalog.git?rev=1cfb055218b4c86f42fabe49a4350dab4f1d61d0#1cfb055218b4c86f42fabe49a4350dab4f1d61d0"
 dependencies = [
  "cq-datalog-support",
  "cq-lang-datalog-round",
@@ -230,7 +230,7 @@ dependencies = [
 [[package]]
 name = "cq-datalog-macros"
 version = "0.0.0"
-source = "git+https://github.com/lian-project/srdatalog.git?rev=e26c97f3dddc55cf9ebe23f011605a1b189d5125#e26c97f3dddc55cf9ebe23f011605a1b189d5125"
+source = "git+https://github.com/lian-project/srdatalog.git?rev=1cfb055218b4c86f42fabe49a4350dab4f1d61d0#1cfb055218b4c86f42fabe49a4350dab4f1d61d0"
 dependencies = [
  "cq-datalog-configuration",
  "cq-datalog-fork",
@@ -253,7 +253,7 @@ dependencies = [
 [[package]]
 name = "cq-datalog-optimizations"
 version = "0.0.0"
-source = "git+https://github.com/lian-project/srdatalog.git?rev=e26c97f3dddc55cf9ebe23f011605a1b189d5125#e26c97f3dddc55cf9ebe23f011605a1b189d5125"
+source = "git+https://github.com/lian-project/srdatalog.git?rev=1cfb055218b4c86f42fabe49a4350dab4f1d61d0#1cfb055218b4c86f42fabe49a4350dab4f1d61d0"
 dependencies = [
  "cq-datalog-support",
  "cq-lang-datalog-round",
@@ -267,7 +267,7 @@ dependencies = [
 [[package]]
 name = "cq-datalog-print"
 version = "0.0.0"
-source = "git+https://github.com/lian-project/srdatalog.git?rev=e26c97f3dddc55cf9ebe23f011605a1b189d5125#e26c97f3dddc55cf9ebe23f011605a1b189d5125"
+source = "git+https://github.com/lian-project/srdatalog.git?rev=1cfb055218b4c86f42fabe49a4350dab4f1d61d0#1cfb055218b4c86f42fabe49a4350dab4f1d61d0"
 dependencies = [
  "cq-datalog-support",
  "cq-lang-datalog-round",
@@ -280,7 +280,7 @@ dependencies = [
 [[package]]
 name = "cq-datalog-print-rounds"
 version = "0.0.0"
-source = "git+https://github.com/lian-project/srdatalog.git?rev=e26c97f3dddc55cf9ebe23f011605a1b189d5125#e26c97f3dddc55cf9ebe23f011605a1b189d5125"
+source = "git+https://github.com/lian-project/srdatalog.git?rev=1cfb055218b4c86f42fabe49a4350dab4f1d61d0#1cfb055218b4c86f42fabe49a4350dab4f1d61d0"
 dependencies = [
  "cq-datalog-print",
  "cq-lang-datalog-round",
@@ -290,7 +290,7 @@ dependencies = [
 [[package]]
 name = "cq-datalog-seminaive"
 version = "0.0.0"
-source = "git+https://github.com/lian-project/srdatalog.git?rev=e26c97f3dddc55cf9ebe23f011605a1b189d5125#e26c97f3dddc55cf9ebe23f011605a1b189d5125"
+source = "git+https://github.com/lian-project/srdatalog.git?rev=1cfb055218b4c86f42fabe49a4350dab4f1d61d0#1cfb055218b4c86f42fabe49a4350dab4f1d61d0"
 dependencies = [
  "cq-datalog-support",
  "cq-lang-datalog-seminaive",
@@ -305,7 +305,7 @@ dependencies = [
 [[package]]
 name = "cq-datalog-specialize"
 version = "0.0.0"
-source = "git+https://github.com/lian-project/srdatalog.git?rev=e26c97f3dddc55cf9ebe23f011605a1b189d5125#e26c97f3dddc55cf9ebe23f011605a1b189d5125"
+source = "git+https://github.com/lian-project/srdatalog.git?rev=1cfb055218b4c86f42fabe49a4350dab4f1d61d0#1cfb055218b4c86f42fabe49a4350dab4f1d61d0"
 dependencies = [
  "cq-datalog-support",
  "cq-lang-datalog-strata",
@@ -318,7 +318,7 @@ dependencies = [
 [[package]]
 name = "cq-datalog-storage"
 version = "0.0.0"
-source = "git+https://github.com/lian-project/srdatalog.git?rev=e26c97f3dddc55cf9ebe23f011605a1b189d5125#e26c97f3dddc55cf9ebe23f011605a1b189d5125"
+source = "git+https://github.com/lian-project/srdatalog.git?rev=1cfb055218b4c86f42fabe49a4350dab4f1d61d0#1cfb055218b4c86f42fabe49a4350dab4f1d61d0"
 dependencies = [
  "cq-datalog-fork",
  "cq-datalog-support",
@@ -333,7 +333,7 @@ dependencies = [
 [[package]]
 name = "cq-datalog-stratify"
 version = "0.0.0"
-source = "git+https://github.com/lian-project/srdatalog.git?rev=e26c97f3dddc55cf9ebe23f011605a1b189d5125#e26c97f3dddc55cf9ebe23f011605a1b189d5125"
+source = "git+https://github.com/lian-project/srdatalog.git?rev=1cfb055218b4c86f42fabe49a4350dab4f1d61d0#1cfb055218b4c86f42fabe49a4350dab4f1d61d0"
 dependencies = [
  "cq-datalog-support",
  "cq-lang-datalog-source",
@@ -347,7 +347,7 @@ dependencies = [
 [[package]]
 name = "cq-datalog-support"
 version = "0.0.0"
-source = "git+https://github.com/lian-project/srdatalog.git?rev=e26c97f3dddc55cf9ebe23f011605a1b189d5125#e26c97f3dddc55cf9ebe23f011605a1b189d5125"
+source = "git+https://github.com/lian-project/srdatalog.git?rev=1cfb055218b4c86f42fabe49a4350dab4f1d61d0#1cfb055218b4c86f42fabe49a4350dab4f1d61d0"
 dependencies = [
  "cq-syntax",
  "proc-macro2",
@@ -358,7 +358,7 @@ dependencies = [
 [[package]]
 name = "cq-datalog-surface-if-let"
 version = "0.0.0"
-source = "git+https://github.com/lian-project/srdatalog.git?rev=e26c97f3dddc55cf9ebe23f011605a1b189d5125#e26c97f3dddc55cf9ebe23f011605a1b189d5125"
+source = "git+https://github.com/lian-project/srdatalog.git?rev=1cfb055218b4c86f42fabe49a4350dab4f1d61d0#1cfb055218b4c86f42fabe49a4350dab4f1d61d0"
 dependencies = [
  "cq-datalog-support",
  "cq-lang-datalog-source",
@@ -384,7 +384,7 @@ dependencies = [
 [[package]]
 name = "cq-gpu-datalog"
 version = "0.1.0"
-source = "git+https://github.com/lian-project/srdatalog.git?rev=e26c97f3dddc55cf9ebe23f011605a1b189d5125#e26c97f3dddc55cf9ebe23f011605a1b189d5125"
+source = "git+https://github.com/lian-project/srdatalog.git?rev=1cfb055218b4c86f42fabe49a4350dab4f1d61d0#1cfb055218b4c86f42fabe49a4350dab4f1d61d0"
 dependencies = [
  "cq-gpu-datalog-core",
  "cq-gpu-datalog-macros",
@@ -393,8 +393,9 @@ dependencies = [
 [[package]]
 name = "cq-gpu-datalog-core"
 version = "0.1.0"
-source = "git+https://github.com/lian-project/srdatalog.git?rev=e26c97f3dddc55cf9ebe23f011605a1b189d5125#e26c97f3dddc55cf9ebe23f011605a1b189d5125"
+source = "git+https://github.com/lian-project/srdatalog.git?rev=1cfb055218b4c86f42fabe49a4350dab4f1d61d0#1cfb055218b4c86f42fabe49a4350dab4f1d61d0"
 dependencies = [
+ "cq-datalog-optimizations",
  "cq-datalog-print",
  "cq-datalog-support",
  "cq-gpu-sequence-core",
@@ -411,7 +412,7 @@ dependencies = [
 [[package]]
 name = "cq-gpu-datalog-macros"
 version = "0.1.0"
-source = "git+https://github.com/lian-project/srdatalog.git?rev=e26c97f3dddc55cf9ebe23f011605a1b189d5125#e26c97f3dddc55cf9ebe23f011605a1b189d5125"
+source = "git+https://github.com/lian-project/srdatalog.git?rev=1cfb055218b4c86f42fabe49a4350dab4f1d61d0#1cfb055218b4c86f42fabe49a4350dab4f1d61d0"
 dependencies = [
  "cq-gpu-datalog-core",
  "cq-lang-datalog-round",
@@ -535,7 +536,7 @@ dependencies = [
 [[package]]
 name = "cq-lang-datalog-round"
 version = "0.0.0"
-source = "git+https://github.com/lian-project/srdatalog.git?rev=e26c97f3dddc55cf9ebe23f011605a1b189d5125#e26c97f3dddc55cf9ebe23f011605a1b189d5125"
+source = "git+https://github.com/lian-project/srdatalog.git?rev=1cfb055218b4c86f42fabe49a4350dab4f1d61d0#1cfb055218b4c86f42fabe49a4350dab4f1d61d0"
 dependencies = [
  "cq-datalog-support",
  "cq-evidence",
@@ -554,7 +555,7 @@ dependencies = [
 [[package]]
 name = "cq-lang-datalog-seminaive"
 version = "0.0.0"
-source = "git+https://github.com/lian-project/srdatalog.git?rev=e26c97f3dddc55cf9ebe23f011605a1b189d5125#e26c97f3dddc55cf9ebe23f011605a1b189d5125"
+source = "git+https://github.com/lian-project/srdatalog.git?rev=1cfb055218b4c86f42fabe49a4350dab4f1d61d0#1cfb055218b4c86f42fabe49a4350dab4f1d61d0"
 dependencies = [
  "cq-datalog-support",
  "cq-lang-datalog-strata",
@@ -568,7 +569,7 @@ dependencies = [
 [[package]]
 name = "cq-lang-datalog-source"
 version = "0.0.0"
-source = "git+https://github.com/lian-project/srdatalog.git?rev=e26c97f3dddc55cf9ebe23f011605a1b189d5125#e26c97f3dddc55cf9ebe23f011605a1b189d5125"
+source = "git+https://github.com/lian-project/srdatalog.git?rev=1cfb055218b4c86f42fabe49a4350dab4f1d61d0#1cfb055218b4c86f42fabe49a4350dab4f1d61d0"
 dependencies = [
  "cq-datalog-support",
  "cq-evidence",
@@ -583,7 +584,7 @@ dependencies = [
 [[package]]
 name = "cq-lang-datalog-storage"
 version = "0.0.0"
-source = "git+https://github.com/lian-project/srdatalog.git?rev=e26c97f3dddc55cf9ebe23f011605a1b189d5125#e26c97f3dddc55cf9ebe23f011605a1b189d5125"
+source = "git+https://github.com/lian-project/srdatalog.git?rev=1cfb055218b4c86f42fabe49a4350dab4f1d61d0#1cfb055218b4c86f42fabe49a4350dab4f1d61d0"
 dependencies = [
  "cq-datalog-support",
  "cq-lang-cq",
@@ -599,7 +600,7 @@ dependencies = [
 [[package]]
 name = "cq-lang-datalog-strata"
 version = "0.0.0"
-source = "git+https://github.com/lian-project/srdatalog.git?rev=e26c97f3dddc55cf9ebe23f011605a1b189d5125#e26c97f3dddc55cf9ebe23f011605a1b189d5125"
+source = "git+https://github.com/lian-project/srdatalog.git?rev=1cfb055218b4c86f42fabe49a4350dab4f1d61d0#1cfb055218b4c86f42fabe49a4350dab4f1d61d0"
 dependencies = [
  "cq-datalog-support",
  "cq-lang-datalog-source",
@@ -1211,7 +1212,7 @@ source = "git+https://github.com/lian-project/mini-linq.git?rev=7503cfacb5b552df
 [[package]]
 name = "gpu-datalog-runtime"
 version = "0.5.0-alpha.1"
-source = "git+https://github.com/lian-project/srdatalog.git?rev=e26c97f3dddc55cf9ebe23f011605a1b189d5125#e26c97f3dddc55cf9ebe23f011605a1b189d5125"
+source = "git+https://github.com/lian-project/srdatalog.git?rev=1cfb055218b4c86f42fabe49a4350dab4f1d61d0#1cfb055218b4c86f42fabe49a4350dab4f1d61d0"
 dependencies = [
  "cq-gpu-runtime",
  "cuda-core",

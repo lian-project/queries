@@ -8,7 +8,7 @@ edition = "2024"
 license = "MIT OR Apache-2.0"
 
 [workspace.dependencies]
-cq-datalog = { git = "https://github.com/lian-project/srdatalog.git", rev = "e26c97f3dddc55cf9ebe23f011605a1b189d5125" }
+cq-datalog = { git = "https://github.com/lian-project/srdatalog.git", rev = "1cfb055218b4c86f42fabe49a4350dab4f1d61d0" }
 mini-linq = { git = "https://github.com/lian-project/mini-linq.git", rev = "7503cfacb5b552df53de22622a5c4baecd818f48" }
 cq-storage = { git = "https://github.com/lian-project/mini-linq.git", rev = "7503cfacb5b552df53de22622a5c4baecd818f48" }
 
