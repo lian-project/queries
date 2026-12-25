@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent
 CAT = ROOT / 'catalog'
 REPOS = {
     'ml': ('lian-project/mini-linq', '7503cfacb5b552df53de22622a5c4baecd818f48'),
-    'sr': ('lian-project/srdatalog', '1cfb055218b4c86f42fabe49a4350dab4f1d61d0'),
+    'sr': ('lian-project/srdatalog', '3227b5495f74ce19c367070dd238c406c7bcf22e'),
     'duck': ('duckdb/duckdb', 'v1.4.4'),
 }
 GROUPS = {

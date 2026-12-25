@@ -3,10 +3,10 @@ resolver = "2"
 members = ["../codeql/ssa/gpu", "../codeql/stage1/gpu"]
 
 [workspace.dependencies]
-cq-datalog = { git = "https://github.com/lian-project/srdatalog.git", rev = "1cfb055218b4c86f42fabe49a4350dab4f1d61d0" }
-cq-datalog-canonical = { git = "https://github.com/lian-project/srdatalog.git", rev = "1cfb055218b4c86f42fabe49a4350dab4f1d61d0" }
-cq-gpu-datalog = { git = "https://github.com/lian-project/srdatalog.git", rev = "1cfb055218b4c86f42fabe49a4350dab4f1d61d0" }
-gpu-datalog-runtime = { git = "https://github.com/lian-project/srdatalog.git", rev = "1cfb055218b4c86f42fabe49a4350dab4f1d61d0" }
+cq-datalog = { git = "https://github.com/lian-project/srdatalog.git", rev = "3227b5495f74ce19c367070dd238c406c7bcf22e" }
+cq-datalog-canonical = { git = "https://github.com/lian-project/srdatalog.git", rev = "3227b5495f74ce19c367070dd238c406c7bcf22e" }
+cq-gpu-datalog = { git = "https://github.com/lian-project/srdatalog.git", rev = "3227b5495f74ce19c367070dd238c406c7bcf22e" }
+gpu-datalog-runtime = { git = "https://github.com/lian-project/srdatalog.git", rev = "3227b5495f74ce19c367070dd238c406c7bcf22e" }
 cuda-core = { git = "https://github.com/Lian-Project/cuda-oxide.git", rev = "57eacecc081fe1809a815ae4ca32643884dce15b" }
 cuda-device = { git = "https://github.com/Lian-Project/cuda-oxide.git", rev = "57eacecc081fe1809a815ae4ca32643884dce15b" }
 cuda-host = { git = "https://github.com/Lian-Project/cuda-oxide.git", rev = "57eacecc081fe1809a815ae4ca32643884dce15b" }

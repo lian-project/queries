@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: lian-project/srdatalog
-          ref: 1cfb055218b4c86f42fabe49a4350dab4f1d61d0
+          ref: 3227b5495f74ce19c367070dd238c406c7bcf22e
           path: target/srdatalog
           persist-credentials: false
       - run: python3 queries.py --check --mini-linq target/mini-linq --srdatalog target/srdatalog
