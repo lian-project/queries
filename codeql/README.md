@@ -41,6 +41,10 @@ target/release/codeql-ssa-gpu "$CURL_ENC" --reps 1
 target/release/codeql-stage1-gpu "$VUE_ENC" --dump /tmp/vue-dump
 ```
 
+A recursive rule runs in rounds, and each GPU round has a fixed cost, however few rows it adds. The SSA build therefore takes up to eight steps of its long recursions in one round. The rules in [program.rs](ssa/src/program.rs) and the answers do not change. The `surface` setting of [its pipeline](ssa/gpu/src/lib.rs) names the relations.
+
+SRDatalog chose that list from one profiled FFmpeg run. To [choose again](https://github.com/lian-project/srdatalog/blob/3227b5495f74ce19c367070dd238c406c7bcf22e/doc/pipeline.md#letting-a-run-choose) for another input, build without `surface` and give `cq-compile` the rules of `program.rs`, from `struct CodeqlSsa;` to the last one. In the new list, name each `eliminate` relation once, then each relation with 2, 4, 8 or 16 steps one, two, three or four times. Time the result on more than one input before keeping it, because the prices do not cover everything the engine does.
+
 ## Answer checks
 
 With complete exports the default is a sorted, distinct **tuple comparison**, reporting missing and extra rows per predicate. A mismatch is an error. Both drivers accept `--dump DIR` instead. From the repository root:
